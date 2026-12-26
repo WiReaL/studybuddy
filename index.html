@@ -1,627 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f7f8">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="StudyBuddy">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyBuddy</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--tx:#1c1c1e;--mu:#6e6e78;--ac:#4f6ef7;--on:#fff;--g:rgba(255,255,255,.58);--gb:rgba(255,255,255,.8);--sh:0 8px 32px rgba(40,50,90,.12);--ph:rgba(120,120,140,.12);--b1:#dfe8ff;--b2:#f1e4ff;--b3:#ffe8d6;--bb:#f4f6fb;--dk:#d9dce6;color-scheme:light}
-:root[data-t="dark"]{--tx:#f2f2f7;--mu:#9a9aa8;--ac:#8ea2ff;--on:#10111a;--g:rgba(34,36,54,.6);--gb:rgba(255,255,255,.13);--sh:0 8px 32px rgba(0,0,0,.45);--ph:rgba(255,255,255,.08);--b1:#1a1c44;--b2:#2a1747;--b3:#10242c;--bb:#0c0d16;--dk:#08080d;color-scheme:dark}
+:root{--bg:#eef2f6;--card:#fff;--ink:#1d2b44;--soft:#5b6880;--line:#d5dce6;--accent:#2f5fd0;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#141b29;--card:#1e283a;--ink:#eaf0fa;--soft:#a4b0c6;--line:#34415a;--accent:#8fb0ff}}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;color:var(--tx);font:16px/1.45 Inter,-apple-system,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(60% 50% at 12% 8%,var(--b1),transparent 70%),radial-gradient(50% 50% at 92% 18%,var(--b2),transparent 70%),radial-gradient(60% 60% at 70% 98%,var(--b3),transparent 70%),var(--bb) fixed}
-button,input,select,textarea{font:inherit;color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.25}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.glass{background:var(--g);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);border:1px solid var(--gb);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.45)}
-.b{border:0;background:var(--ph);border-radius:999px;padding:9px 16px;min-height:42px;font-weight:500;white-space:nowrap}
-.b.p{background:var(--ac);color:var(--on)}
-.on{background:color-mix(in srgb,var(--ac) 20%,transparent)!important;color:var(--ac)!important}
-h1{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:0}
-h2{font-size:15px;font-weight:600;color:var(--mu);margin:30px 0 14px}
-h3{font-size:17px;font-weight:650;margin:0 0 8px;letter-spacing:-.01em}
-label{display:block;color:var(--mu);font-size:14px;margin:14px 0 5px}
-input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=file]),select,textarea{width:100%;padding:11px 13px;border:1px solid var(--gb);border-radius:14px;background:var(--ph)}
-.soon{color:var(--mu);line-height:1.6}
-.row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
-.card{border-radius:24px;padding:20px 22px;margin:14px 0;max-width:760px}
-.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-#app{display:flex;gap:14px;height:100%;padding:14px;padding-top:max(14px,env(safe-area-inset-top))}
-#side{width:220px;flex:none;border-radius:26px;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
-#side .logo{font-weight:700;font-size:19px;letter-spacing:-.02em;padding:2px 10px 18px}
-#side button{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:16px;padding:11px 12px;color:var(--mu);font-weight:500;text-align:left}
-main{flex:1;overflow:auto;min-width:0;padding:8px 10px 40px}
-main section{max-width:1040px;margin:0 auto}
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px}
-.book{position:relative;cursor:pointer}
-.cover{position:relative;aspect-ratio:3/4;border-radius:6px 16px 16px 6px;background:linear-gradient(150deg,hsl(var(--h) 65% 62%),hsl(var(--h) 55% 42%));color:#fff;padding:14px 10px 10px 24px;box-shadow:inset 9px 0 0 rgba(0,0,0,.16),var(--sh);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .15s}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.32),transparent 45%);pointer-events:none}
-.book:hover .cover{transform:translateY(-4px)}
-.cover b{font-size:15px;font-weight:650;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
-.cover small{opacity:.9}
-.del{position:absolute;top:6px;right:6px;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;min-height:28px;padding:0 9px;z-index:2}
-.act{width:100%;margin-top:10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);font-weight:600;font-size:13px;min-height:36px}
-.bt{font-size:20px;font-weight:650;letter-spacing:-.02em;margin:26px 0 8px}
-.topic{border-radius:22px;padding:18px 20px;margin:12px 0;max-width:760px}
-.topic p{margin:0 0 12px;line-height:1.6}
-.lnk{border:0;background:none;padding:0;color:var(--ac);font-weight:600;font-size:14px}
-.empty{color:var(--mu);max-width:46ch;margin-top:30px;line-height:1.6}
-.seg{display:flex;background:var(--ph);border-radius:999px;padding:3px;gap:2px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;border-radius:999px;padding:8px 10px;font-weight:500}
-.chk{display:flex;gap:10px;align-items:flex-start;color:var(--tx);font-size:15px;margin:8px 0}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;border:1px solid var(--gb);background:var(--ph);border-radius:16px;padding:12px 14px}
-.opt:disabled{color:var(--tx)}
-.opt.ok{background:rgba(22,163,74,.2);border-color:#16a34a}
-.opt.no{background:rgba(220,38,38,.18);border-color:#dc2626}
-#qx p{margin:12px 0}
-dialog{border:1px solid var(--gb);border-radius:26px;background:var(--g);-webkit-backdrop-filter:blur(30px) saturate(1.7);backdrop-filter:blur(30px) saturate(1.7);color:var(--tx);padding:22px;width:min(420px,92vw)}
-dialog::backdrop{background:rgba(20,20,40,.35)}
-#reader{position:fixed;inset:0;display:none;background:var(--dk)}
-body.reading #app{display:none}
-body.reading #reader{display:block}
-#stage{position:absolute;inset:0;overflow:auto;padding:calc(78px + env(safe-area-inset-top)) 12px calc(110px + env(safe-area-inset-bottom))}
-#wrap{position:relative;margin:0 auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.25);border-radius:3px}
-#wrap canvas{position:absolute;left:0;top:0}
-#hlc{mix-blend-mode:multiply}
-#livec{touch-action:none}
-#stage.nav #livec{pointer-events:none}
-#bar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:24px;z-index:5;overflow-x:auto}
-#bar .sp{flex:1;min-width:6px}
-#rtitle{font-weight:600;max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pg{color:var(--mu);font-size:14px;min-width:4.5em;text-align:center}
-#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:28px;z-index:6;max-width:calc(100% - 20px);overflow-x:auto}
-#tools{display:flex;gap:2px}
-.tl{display:flex;align-items:center;gap:7px;padding:8px 12px;min-height:40px;font-size:14px;border:0;background:none;border-radius:999px;white-space:nowrap}
-.tl i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px rgba(127,127,127,.5)}
-.sep{width:1px;height:26px;background:var(--gb);margin:0 4px;flex:none}
-#pop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));padding:16px;border-radius:24px;z-index:7;width:min(340px,92vw)}
-.sws{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;align-items:center}
-.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--gb);padding:0}
-.sw.on{outline:2px solid var(--ac);outline-offset:2px}
-input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;border-radius:50%}
-input[type=range]{width:100%;accent-color:var(--ac)}
-@media (max-width:760px){#app{flex-direction:column-reverse;padding:10px;padding-top:max(10px,env(safe-area-inset-top))}#side{width:auto;flex-direction:row;justify-content:space-around;padding:6px;border-radius:26px}#side .logo{display:none}#side button{flex-direction:column;gap:2px;font-size:11px;padding:7px 10px;align-items:center}main{padding:6px 4px 20px}h1{font-size:26px}}
-details.cs{border-radius:24px;margin:12px 0;max-width:760px}
-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
-details>summary::-webkit-details-marker{display:none}
-details>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .2s}
-details[open]>summary::after{transform:rotate(-135deg)}
-details.cs>summary{padding:18px 20px;font-weight:650;font-size:18px;letter-spacing:-.01em}
-details.bk>summary{padding:12px 14px;margin-top:8px;background:var(--ph);border-radius:16px;font-weight:600;font-size:15px}
-details .n{color:var(--mu);font-weight:500;font-size:14px;margin-left:auto;padding-left:8px}
-details>summary .n+*{}
-details.cs>.in{padding:0 14px 14px}
-details.bk>.in{padding-top:4px}
-.in .topic{background:var(--ph);margin:8px 0;padding:14px 16px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));max-width:min(520px,92vw);padding:12px 16px;border-radius:18px;z-index:99;font-size:14px}
-#toast[hidden]{display:none}
-
-/* StudyBuddy 2.0 tasarım sistemi: sade, düz, tablet öncelikli */
-:root{--tx:#18181b;--mu:#6b6b76;--ac:#3f5fe0;--on:#fff;--g:#fff;--gb:#e4e4e9;--sh:none;--ph:#f1f1f4;--bb:#f7f7f8;--dk:#e9e9ee}
-:root[data-t="dark"]{--tx:#ececf0;--mu:#9b9ba6;--ac:#8197ff;--on:#0f0f12;--g:#18181c;--gb:#2b2b32;--sh:none;--ph:#222228;--bb:#101013;--dk:#09090b}
-body{background:var(--bb)}
-.glass{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-dialog{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--g);box-shadow:0 12px 40px rgba(0,0,0,.25);border-radius:18px}
-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
-h1{font-size:26px;font-weight:650;letter-spacing:-.02em}
-.b{border-radius:10px;min-height:44px;padding:10px 16px}
-.cover{background:hsl(var(--h) 34% 44%);border-radius:5px 9px 9px 5px;box-shadow:inset 8px 0 0 rgba(0,0,0,.18)}
-.cover::after{display:none}
-.book:hover .cover{transform:none}
-.act{border-radius:10px;min-height:40px}
-#app{padding:0;gap:0}
-#side{width:232px;border-radius:0;border:0;border-right:1px solid var(--gb);padding:20px 12px}
-#side button{border-radius:10px;min-height:44px}
-main{padding:28px 36px 60px}
-.card,.topic,details.cs{border-radius:14px;box-shadow:none}
-#bar,#tb{border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-#pop{border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.tl{min-height:44px;border-radius:10px}
-.sw{width:36px;height:36px}
-input[type=range]{height:32px}
-.seg{border-radius:10px}
-.seg button{border-radius:8px;min-height:40px}
-.opt{border-radius:12px;min-height:48px}
-#sv{font-size:13px;color:var(--mu);white-space:nowrap;border:0;background:none;padding:4px 8px;min-height:0}
-#sv[data-k="2"]{color:#dc2626;font-weight:600}
-details.rv>summary{padding:10px 0;font-weight:600;font-size:15px;color:var(--ac)}
-@media (max-width:900px) and (min-width:761px){#side{width:78px;padding:14px 6px}#side .logo{display:none}#side button{flex-direction:column;gap:4px;font-size:11px;padding:10px 4px;align-items:center;justify-content:center}}
-@media (max-width:760px){#side{border-right:0;border-top:1px solid var(--gb);padding:4px}main{padding:16px 14px 20px}}
-.act.sec{background:var(--ph);color:var(--tx);margin-top:6px}
-#stage{padding-bottom:30px;touch-action:pan-x pan-y}
-details.un>summary{padding:11px 14px;margin-top:8px;border:1px solid var(--gb);border-radius:12px;font-weight:600;font-size:15px}
-details.un>.in{padding-top:2px}
+.main,.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.shelf{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;border-bottom:10px solid #9a7452;padding:0 8px}
+.book{writing-mode:vertical-rl;width:64px;height:220px;border:0;border-radius:8px 8px 0 0;color:#fff;font:600 19px Georgia,serif;padding:16px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 16px;margin:14px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-top:16px}
+.postit{color:#2b2616;padding:14px;box-shadow:2px 6px 10px #0002;transform:rotate(-1.5deg);overflow-wrap:anywhere}
+.postit:nth-child(even){transform:rotate(1.5deg)}
+.postit b{display:block;font:700 20px Georgia,serif}
+.postit button{background:none;border:0;padding:6px 0;text-decoration:underline;color:#2b2616}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.right{border:3px solid #23945a}.wrong{border:3px solid #c8433b}
+input{width:100%;margin:5px 0}
+small{color:var(--soft)}
 </style>
 </head>
 <body>
-<div id="app">
- <nav id="side" class="glass">
-  <div class="logo">StudyBuddy</div>
-  <button data-v="lib" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>Kütüphane</button>
-  <button data-v="sum"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>Özetler</button>
-  <button data-v="quiz"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Quiz</button>
-  <button data-v="set"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>Ayarlar</button>
- </nav>
- <main>
-  <section id="lib"><div class="head"><h1>Kütüphanem</h1><button class="b p" id="add">Kitap yükle</button></div><div id="shelf"></div></section>
-  <section id="sum" hidden><h1>Özetler</h1><div id="sumlist"></div></section>
-  <section id="quiz" hidden><h1>Quiz</h1><div id="qbox"></div></section>
-  <section id="set" hidden>
-   <h1>Ayarlar</h1>
-   <div class="card glass"><h3>Yapay zeka (Gemini)</h3>
-    <p class="soon">Özet ve quiz için kendi Gemini anahtarını gir. Anahtar sadece bu cihazda saklanır.</p>
-    <ol class="soon"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> adresini aç, Google hesabınla gir.</li><li>“Create API key” düğmesiyle anahtar oluştur ve kopyala.</li><li>Aşağıya yapıştır ve “Kaydet ve test et” düğmesine bas.</li></ol>
-    <label>Gemini anahtarı<input id="gk" type="password" autocomplete="off"></label>
-    <label>Model<input id="gm"></label>
-    <div class="row"><button class="b" id="gshow">Göster</button><button class="b p" id="gsave">Kaydet ve test et</button></div>
-    <p id="gmsg" class="soon"></p></div>
-   <div class="card glass"><h3>Görünüm</h3><div class="seg" id="thm"><button data-t="system">Sistem</button><button data-t="light">Açık</button><button data-t="dark">Koyu</button></div></div>
-   <div class="card glass" id="inkcard" hidden><h3>Eski çizimler</h3><p class="soon" id="inkinfo"></p><div class="row"><button class="b" id="inkdel">Eski çizimleri sil</button></div></div>
-   <div class="card glass"><h3>Yedek</h3>
-    <p class="soon"><b>Hafif yedek:</b> özetlerini ve quiz sonuçlarını küçük bir dosyaya alır. PDF’ler dahil değildir, bu yüzden cihazın belleğini zorlamaz. En güvenli yol budur.</p>
-    <div class="row"><button class="b p" id="bk">Hafif yedek al</button><button class="b" id="rs">Yedeği yükle</button></div>
-    <p class="soon"><b>Kitap yedeği:</b> bir kitabı PDF’iyle birlikte tek zip dosyasına koyar. Büyük kitaplarda cihazı zorlayabilir, bu yüzden her seferinde tek kitap yedeklenir.</p>
-    <div id="bklist"></div>
-    <p id="bkmsg" class="soon"></p><input type="file" id="rf" accept=".zip,.json" hidden>
-    <p class="soon">Verilerin bu cihazın tarayıcısında, yerel olarak saklanır. Buluta yüklenmez. Özet ve quiz sırasında yalnızca seçtiğin sayfalar Gemini’ye gönderilir.</p><p id="stor" class="soon"></p><p id="lastbk" class="soon"></p><p id="ver" class="soon"></p></div>
-  </section>
- </main>
-</div>
-
-<div id="reader">
- <div id="bar" class="glass">
-  <button class="b" id="back">‹ Kütüphane</button><span id="rtitle"></span><span class="sp"></span>
-  <button class="b" id="prev" aria-label="Önceki sayfa">‹</button><span id="pg"></span><button class="b" id="next" aria-label="Sonraki sayfa">›</button>
-  <button class="b" id="zo" aria-label="Uzaklaştır">−</button><button class="b" id="zi" aria-label="Yakınlaştır">+</button>
-  <button class="b" id="fw" title="Genişliğe sığdır">Genişlik</button><button class="b" id="fp" title="Sayfaya sığdır">Sayfa</button>
-  <button class="b" id="ext">Başka uygulamada aç</button><button class="b" id="rth" aria-label="Açık / koyu tema">◐</button>
- </div>
- <div id="stage"><div id="wrap"><canvas id="pdfc"></canvas></div></div>
-</div>
-
-<dialog id="dlg">
- <h3>Kitap yükle</h3>
- <label>PDF dosyası<input type="file" id="f" accept="application/pdf"></label>
- <label>Kitap adı<input id="t"></label>
- <label>Ders adı<input id="c" list="courses" placeholder="Örn. Matematik"></label><datalist id="courses"></datalist>
- <p id="msg" class="soon"></p>
- <div class="row"><button class="b" id="cancel">Vazgeç</button><button class="b p" id="ok">Ekle</button></div>
-</dialog>
-<dialog id="rng">
- <h3>Hangi sayfalar?</h3>
- <label>İlk sayfa<input id="r1" type="number" min="1"></label><label>Son sayfa<input id="r2" type="number" min="1"></label>
- <p id="rhint" class="soon"></p>
- <div class="row"><button class="b" id="rcancel">Vazgeç</button><button class="b p" id="rok">Başlat</button></div>
-</dialog>
-<dialog id="prog"><h3>Özet hazırlanıyor</h3><p id="ptxt" class="soon"></p><div class="row"><button class="b" id="pcancel">Durdur</button></div></dialog>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<main id="app"></main>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const subjects=[["Matematik","#2f5fd0"],["Fizik","#7a4bb5"],["Kimya","#1f8a70"],["Biyoloji","#4d8a2f"],["Türkçe","#c0453a"],["Tarih","#9a6324"],["Coğrafya","#267a9e"]];
+const themes=["Sayılar","Nicelikler ve Değişimler","Algoritma ve Bilişim","Geometrik Şekiller","Eşlik ve Benzerlik","İstatistiksel Araştırma Süreci","Veriden Olasılığa"];
+const note=`<h3>Üslü gösterimler</h3><p>Aynı sayının kendisiyle tekrar tekrar çarpımını kısa yazmaya yarar: 2³ = 2·2·2 = 8.</p>
+<ul><li>Tabanlar aynıysa çarpımda üsler toplanır: aᵐ·aⁿ = aᵐ⁺ⁿ</li><li>Bölmede üsler çıkarılır: aᵐ/aⁿ = aᵐ⁻ⁿ (a ≠ 0)</li><li>a⁰ = 1 (a ≠ 0)</li></ul>
+<h3>Köklü gösterimler</h3><p>√a, karesi a olan negatif olmayan sayıdır (a ≥ 0).</p><ul><li>√(a·b) = √a·√b (a, b ≥ 0)</li><li>√(x²) = |x|</li></ul>
+<h3>Sayı aralıkları</h3><p>[2, 5] aralığında 2 ve 5 dahildir; (2, 5) aralığında dahil değildir.</p>`;
+const samples=[{s:"2³ · 2² işleminin sonucu kaçtır?",o:["32","64","12","16"],d:0},{s:"√49 kaçtır?",o:["9","7","24","14"],d:1},{s:"(2, 5] aralığında hangisi yoktur?",o:["3","4","2","5"],d:2}];
+const app=document.getElementById("app");
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert("Kaydedilemedi. Tarayıcının depolama iznini kontrol et.");return false}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let subject="",level="TYT",topic="";
 
-/* Kayıt (tarayıcı içi) */
-let db;
-const openDb=()=>new Promise((res,rej)=>{const r=indexedDB.open('studybuddy',1);r.onupgradeneeded=()=>{['books','files','ink'].forEach(n=>r.result.createObjectStore(n,{keyPath:'id'}))};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-const tx=(s,m,f)=>new Promise((res,rej)=>{const t=db.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)});
-const put=(s,v)=>tx(s,'readwrite',o=>o.put(v)),get=(s,k)=>tx(s,'readonly',o=>o.get(k)),all=s=>tx(s,'readonly',o=>o.getAll()),del=(s,k)=>tx(s,'readwrite',o=>o.delete(k));
-
-/* PDF açma: büyük dosyaları belleğe tamamen almadan */
-async function openPdf(data){
- if(!(data instanceof Blob))return pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
- const u=URL.createObjectURL(data);
- try{const d=await pdfjsLib.getDocument({url:u}).promise;d._u=u;return d}
- catch(e){URL.revokeObjectURL(u);return pdfjsLib.getDocument({data:new Uint8Array(await data.arrayBuffer())}).promise}
+function home(){
+ subject="";topic="";
+ app.innerHTML=`<h1>Kütüphanem</h1><p>Bir ders seç.</p><div class="shelf">${subjects.map(([n,c])=>`<button class="book" style="background:${c}" data-s="${n}">${n}</button>`).join("")}</div>
+ <div class="box"><h3>Quiz ayarı</h3><p>Gemini anahtarını buraya yapıştır. Yalnızca bu cihazda saklanır.</p><input id="key" type="password" placeholder="Gemini anahtarı" value="${esc(load("sb2_key",""))}"><button id="savekey">Anahtarı kaydet</button></div>`;
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{subject=b.dataset.s;level="TYT";page()});
+ savekey.onclick=()=>{if(save("sb2_key",key.value.trim()))savekey.textContent="Kaydedildi"};
 }
-function freePdf(d){if(!d)return;try{d.destroy()}catch(e){}if(d._u)URL.revokeObjectURL(d._u)}
 
-/* Hata mesajı */
-function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.className='glass';document.body.append(e)}e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,10000)}
-addEventListener('error',ev=>toast('Bir hata oldu: '+(ev.message||'bilinmeyen hata')));
-addEventListener('unhandledrejection',ev=>{const r=ev.reason;toast('Bir hata oldu: '+((r&&(r.message||r.name||r.code))||r))});
-
-/* Tema */
-const mq=matchMedia('(prefers-color-scheme: dark)');
-function theme(){const p=ls('sb-theme')||'system',d=p==='dark'||(p==='system'&&mq.matches);document.documentElement.dataset.t=d?'dark':'light';$$('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.t===p))}
-mq.onchange=theme;
-$$('#thm button').forEach(b=>b.onclick=()=>{ls('sb-theme',b.dataset.t);theme()});
-$('#rth').onclick=()=>{ls('sb-theme',document.documentElement.dataset.t==='dark'?'light':'dark');theme()};
-theme();
-
-/* Menü */
-$$('#side button').forEach(b=>b.onclick=()=>{$$('#side button').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v;['lib','sum','quiz','set'].forEach(x=>$('#'+x).hidden=x!==v);if(v==='sum')renderSum();if(v==='quiz')renderQuiz();if(v==='set')loadSet()});
-
-/* Kütüphane */
-const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
-const byTr=(a,b)=>a.localeCompare(b,'tr');
-async function renderLib(){
- const books=await all('books'),el=$('#shelf');el.innerHTML='';
- $('#courses').innerHTML=[...new Set(books.map(b=>b.course))].map(c=>'<option value="'+c.replace(/"/g,'&quot;')+'">').join('');
- if(!books.length){el.innerHTML='<p class="empty">Henüz kitap yok. “Kitap yükle” düğmesiyle ilk PDF dosyanı ekle, ders adını yaz.</p>';return}
- const g={};books.forEach(b=>(g[b.course]=g[b.course]||[]).push(b));
- Object.keys(g).sort(byTr).forEach(c=>{
-  const h=document.createElement('h2');h.textContent=c;el.append(h);
-  const gr=document.createElement('div');gr.className='grid';
-  g[c].forEach(b=>{const d=document.createElement('div');d.className='book';
-   d.innerHTML='<div class="cover"><b></b><small></small></div><button class="del" title="Sil">✕</button><button class="act"></button><button class="act sec"></button>';
-   d.firstChild.style.setProperty('--h',hue(b.course));
-   d.querySelector('b').textContent=b.title;d.querySelector('small').textContent=b.pages+' sayfa';
-   d.onclick=()=>openBook(b.id);
-   const ab=d.querySelector('.act');ab.textContent=b.sum?'Özeti yenile':'Özet çıkar';ab.onclick=e=>{e.stopPropagation();summarize(b.id)};
-   const ob=d.querySelectorAll('.act')[1];ob.textContent='Başka uygulamada aç';ob.onclick=e=>{e.stopPropagation();sendPdf(b.id)};
-   d.querySelector('.del').onclick=async e=>{e.stopPropagation();if(confirm('“'+b.title+'” ve üstündeki tüm çizimler silinsin mi?')){await del('books',b.id);await del('files',b.id);await del('ink',b.id);renderLib()}};
-   gr.append(d)});
-  el.append(gr)});
+function page(){
+ const ready=subject==="Matematik"&&level==="TYT";
+ let body=`<div class="box"><p>${subject} ${level} notları henüz eklenmedi.</p></div>`;
+ if(ready&&!topic)body=themes.map((t,i)=>`<button class="opt" data-t="${t}" ${i?"disabled":""}>${t}${i?" <small>(yakında)</small>":""}</button>`).join("");
+ if(ready&&topic)body=`<button id="list">Konulara dön</button><div class="box">${note}<small>Örnek nottur, resmî programla henüz karşılaştırılmadı.</small></div><button class="main" id="quiz">Quiz başlat</button><div id="q"></div>`;
+ app.innerHTML=`<button id="back">Kütüphaneye dön</button><h1>${subject}</h1><div class="row">${["TYT","AYT"].map(l=>`<button class="${l===level?"on":""}" data-l="${l}">${l}</button>`).join("")}</div>${body}
+ <h2>Post-it'lerim</h2><input id="f" placeholder="Formül (örn. aᵐ·aⁿ = aᵐ⁺ⁿ)"><input id="a" placeholder="Ne işe yarar?"><button class="main" id="add">Post-it ekle</button><div class="notes" id="notes"></div>`;
+ back.onclick=home;
+ app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;topic="";page()});
+ app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{topic=b.dataset.t;page()});
+ if(ready&&topic){list.onclick=()=>{topic="";page()};quiz.onclick=startQuiz}
+ add.onclick=()=>{if(!f.value.trim())return f.focus();const all=load("sb2_notes",[]);all.push({id:Date.now(),s:subject,f:f.value.trim(),a:a.value.trim()});if(save("sb2_notes",all)){f.value=a.value="";drawNotes()}};
+ drawNotes();
 }
-$('#add').onclick=()=>{$('#f').value='';$('#t').value='';$('#c').value='';$('#msg').textContent='';$('#dlg').showModal()};
-$('#cancel').onclick=()=>$('#dlg').close();
-$('#f').onchange=()=>{const f=$('#f').files[0];if(f&&!$('#t').value)$('#t').value=f.name.replace(/\.pdf$/i,'')};
-$('#ok').onclick=async()=>{
- const f=$('#f').files[0],m=$('#msg');
- if(!f){m.textContent='Önce bir PDF dosyası seç.';return}
- m.textContent='Ekleniyor…';let st='dosya okunuyor';
+
+function drawNotes(){
+ const colors=["#ffe77a","#ffc4d0","#c3ecb2","#bfe0ff"];
+ const mine=load("sb2_notes",[]).filter(n=>n.s===subject);
+ notes.innerHTML=mine.length?mine.map((n,i)=>`<div class="postit" style="background:${colors[i%4]}"><b>${esc(n.f)}</b>${esc(n.a)}<br><button data-d="${n.id}">Sil</button></div>`).join(""):"<small>Henüz post-it yok. İlk formülünü yukarıya yaz.</small>";
+ notes.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm("Bu post-it silinsin mi?")){save("sb2_notes",load("sb2_notes",[]).filter(n=>n.id!=b.dataset.d));drawNotes()}});
+}
+
+async function startQuiz(){
+ const box=q,btn=quiz,key=load("sb2_key","");
+ if(!key)return show(box,samples,"Bunlar hazır örnek sorular. Gemini soruları için kütüphane ekranında anahtarını kaydet.");
+ btn.disabled=true;box.textContent="Sorular hazırlanıyor…";
  try{
-  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);st='cihaza kaydediliyor';
-  await put('files',{id,data:f});st='PDF açılıyor';
-  const doc=await openPdf(f),pages=doc.numPages;freePdf(doc);st='kayıt tamamlanıyor';
-  await put('books',{id,title:$('#t').value.trim()||f.name,course:$('#c').value.trim()||'Genel',pages,last:1});
-  $('#dlg').close();renderLib();
- }catch(e){if(id)del('files',id).catch(()=>{});m.textContent='Eklenemedi. Adım: '+st+'. Dosya boyutu: '+Math.round(f.size/1048576)+' MB. Hata: '+((e&&e.name)||'')+((e&&e.message)?' - '+e.message:'')}
-};
-
-/* Gemini */
-const GM='https://generativelanguage.googleapis.com/v1beta/';
-const cfg=()=>({k:ls('sb-key')||'',m:ls('sb-model')||'gemini-2.5-flash'});
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
-const EM={nokey:'Önce Ayarlar bölümünden Gemini anahtarını gir.',key:'Gemini anahtarı geçersiz ya da izin yok. Ayarlar’dan kontrol et.',rate:'Gemini kullanım sınırına gelindi. Biraz bekleyip tekrar dene.',json:'Cevap okunamadı, tekrar dene.',http:'Gemini’ye ulaşılamadı. Model adını kontrol et.',busy:'Gemini şu an çok yoğun (Google tarafında bir yoğunluk, senin hatan değil). Uygulama birkaç kez denedi. Birkaç dakika sonra tekrar dene.'};
-const emsg=e=>e&&e.name==='AbortError'?'':(EM[e&&e.code]||'Bir hata oldu. İnternetini kontrol edip tekrar dene.')+(e&&e.status?' [HTTP '+e.status+(e.detail?': '+e.detail:'')+']':(e&&e.message&&!e.code?' ['+e.message+']':''));
-async function fixModel(k){
- const r=await fetch(GM+'models?pageSize=100',{headers:{'x-goog-api-key':k}});if(!r.ok)return;
- const c=((await r.json()).models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')&&/flash/.test(x.name)&&!/lite|image|tts|live|audio|thinking|exp|preview/.test(x.name)).map(x=>x.name.replace('models/','')).sort().reverse();
- if(c[0])ls('sb-model',c[0]);
-}
-let onWait=null;
-async function gem(parts,signal){
- const k=cfg().k;if(!k)throw{code:'nokey'};
- const ms=[...new Set([cfg().m,'gemini-2.5-flash-lite','gemini-flash-lite-latest','gemini-flash-latest'])],R=3;let last=null;
- for(let a=0;a<ms.length*R;a++){
-  const m=ms[a%ms.length];
-  const r=await fetch(GM+'models/'+m+':generateContent',{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json',temperature:.3}})});
-  if(r.ok){
-   if(m!==cfg().m)ls('sb-model',m);
-   const j=await r.json(),t=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
-   try{return JSON.parse(t.replace(/```json|```/g,'').trim())}catch(e){throw{code:'json'}}
-  }
-  let d='';try{d=((await r.json()).error||{}).message||''}catch(e){}
-  last={code:(r.status===400||r.status===403||r.status===401)?'key':r.status===429?'rate':r.status>=500?'busy':'http',status:r.status,detail:d+' (model: '+m+')'};
-  if(![404,429,500,502,503,504].includes(r.status))throw last;
-  if(a%ms.length===ms.length-1&&a<ms.length*R-1){
-   const w=r.status===429?20000:([6000,15000,30000][Math.floor(a/ms.length)]||30000);
-   if(onWait)onWait('Gemini yoğun, '+Math.round(w/1000)+' saniye sonra tekrar denenecek…');
-   await sleep(w);
-  }
- }
- throw last;
+  const prompt=`Aşağıdaki nota dayanarak lise öğrencisi için temel seviyede 3 Türkçe çoktan seçmeli soru yaz. Yalnızca JSON dizi döndür: [{"s":"soru","o":["4 seçenek"],"d":doğru seçeneğin sırası (0-3)}]\n${note}`;
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}})});
+  if(!r.ok)throw new Error("Hata kodu "+r.status);
+  const data=await r.json();
+  show(box,JSON.parse(data.candidates[0].content.parts[0].text),"Gemini soruları. Yanlış olabilir, şüphelendiğini kontrol et.");
+ }catch(e){box.textContent="Sorular alınamadı. Anahtarını ve internetini kontrol edip tekrar dene. ("+e.message+")"}
+ btn.disabled=false;
 }
 
-/* Ayarlar + yedek */
-async function loadSet(){
- $('#gk').value=cfg().k;$('#gm').value=cfg().m;$('#gmsg').textContent='';$('#bkmsg').textContent='';loadBk();lastBk();$('#ver').textContent='Sürüm: '+VER;
- try{const ik=await all('ink'),n=ik.filter(r=>r.pages&&Object.values(r.pages).some(x=>x&&x.length)).length;
-  $('#inkcard').hidden=!n;if(n)$('#inkinfo').textContent=n+' kitapta eski çizim verisi duruyor. Artık gösterilmiyor. İstersen kalıcı olarak silebilirsin, bu geri alınamaz.'}catch(e){}
- try{const e=await navigator.storage.estimate(),p=await navigator.storage.persisted();$('#stor').textContent='Kullanılan alan: '+Math.round(e.usage/1048576)+' MB. Kalıcı saklama: '+(p?'açık.':'kapalı, tarayıcı alan darlığında verileri silebilir. Düzenli yedek al.')}catch(e){}
+function show(box,list,info){
+ box.innerHTML=`<p><small>${info}</small></p>`+list.map((x,i)=>`<div class="box"><p>${i+1}. ${esc(x.s)}</p>${x.o.map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${esc(o)}</button>`).join("")}</div>`).join("");
+ box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const all=b.parentNode.querySelectorAll(".opt"),d=list[b.dataset.q].d;all.forEach(x=>x.disabled=true);all[d].classList.add("right");all[d].append(" (doğru)");if(+b.dataset.j!==d){b.classList.add("wrong");b.append(" (senin cevabın)")}});
 }
-$('#gshow').onclick=()=>{const i=$('#gk');i.type=i.type==='password'?'text':'password';$('#gshow').textContent=i.type==='password'?'Göster':'Gizle'};
-$('#gsave').onclick=async()=>{
- ls('sb-key',$('#gk').value.trim());ls('sb-model',$('#gm').value.trim()||'gemini-2.5-flash');
- const m=$('#gmsg');m.textContent='Test ediliyor…';
- try{await gem([{text:'Sadece {"ok":true} JSON nesnesini döndür.'}]);m.textContent='Bağlantı çalışıyor. Model: '+cfg().m;$('#gm').value=cfg().m}catch(e){m.textContent=emsg(e)}
-};
-const VER='2026-11-09-i';
-const day=()=>new Date().toISOString().slice(0,10);
-function ready(b,n){
- const m=$('#bkmsg');m.textContent='Dosya hazır: '+n+' ';
- const bt=document.createElement('button');bt.className='b p';bt.textContent='Kaydetmek için dokun';
- bt.onclick=async()=>{
-  const f=new File([b],n,{type:b.type||'application/octet-stream'});
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:n});ls('sb-lastbk',new Date().toLocaleString('tr-TR'));m.textContent='Paylaşım tamamlandı. Dosyanın seçtiğin yerde durduğunu kontrol et.';lastBk();return}}
-  catch(e){if(e&&e.name==='AbortError'){m.textContent='Kaydetme iptal edildi, yedek alınmadı.';return}}
-  const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  m.textContent='İndirme başlatıldı. Dosyayı İndirilenler klasöründe görene kadar yedeği tamamlanmış sayma.';
- };
- m.append(bt);
-}
-const lastBk=()=>{const e=$('#lastbk');if(e)e.textContent=ls('sb-lastbk')?'Son yedek: '+ls('sb-lastbk'):'Henüz yedek alınmadı.'};
-async function lightBackup(){
- const m=$('#bkmsg');m.textContent='Hazırlanıyor…';
- try{const books=await all('books');
-  ready(new Blob([JSON.stringify({v:2,light:true,books})],{type:'application/json'}),'studybuddy-hafif-yedek-'+day()+'.json')}
- catch(e){m.textContent='Yedek alınamadı. Tekrar dene.'}
-}
-async function bookBackup(b){
- const m=$('#bkmsg');m.textContent='“'+b.title+'” hazırlanıyor… Bu biraz sürebilir, sayfadan çıkma.';
- try{
-  const z=new JSZip(),f=await get('files',b.id);
-  z.file('data.json',JSON.stringify({v:2,books:[b]}));z.file('pdf/'+b.id+'.pdf',f.data);f.data=null;
-  ready(await z.generateAsync({type:'blob',compression:'STORE'}),'studybuddy-kitap-'+day()+'.zip');
- }catch(e){m.textContent='Bu kitap yedeklenemedi, bellek yetmemiş olabilir. Hafif yedeği dene. '+((e&&e.message)||'')}
-}
-async function loadBk(){
- const el=$('#bklist');el.innerHTML='';
- (await all('books')).sort((a,b)=>byTr(a.title,b.title)).forEach(b=>{
-  const r=document.createElement('div');r.className='row';r.style.justifyContent='space-between';r.style.alignItems='center';
-  r.innerHTML='<span class="soon"></span><button class="b">Yedekle</button>';r.firstChild.textContent=b.title;r.lastChild.onclick=()=>bookBackup(b);el.append(r)});
-}
-function okBk(d){return !!d&&Array.isArray(d.books)&&d.books.every(b=>b&&typeof b.id==='string'&&typeof b.title==='string'&&Number.isFinite(b.pages))&&(!d.ink||Array.isArray(d.ink))&&(!d.v||d.v<=2)}
-async function restore(f){
- const m=$('#bkmsg');m.textContent='Yedek kontrol ediliyor…';
- try{
-  const cur=await all('books'),light=/\.json$/i.test(f.name);let z=null,d;
-  if(light)d=JSON.parse(await f.text());else{z=await JSZip.loadAsync(f);d=JSON.parse(await z.file('data.json').async('string'))}
-  if(!okBk(d)){m.textContent='Bu dosya geçerli bir StudyBuddy yedeği değil. Hiçbir şey değişmedi.';return}
-  const match=b=>cur.find(x=>x.id===b.id)||(light?cur.find(x=>x.title===b.title&&x.pages===b.pages):null);
-  const items=d.books.filter(b=>light||z.file('pdf/'+b.id+'.pdf')),hit=items.filter(match).length;
-  if(!items.length){m.textContent='Bu yedekte geri yüklenecek kitap bulunamadı. Hiçbir şey değişmedi.';return}
-  if(hit&&!confirm(hit+' kitabın özet ve quiz sonuçları yedektekilerle değiştirilecek. Devam edilsin mi?')){m.textContent='İptal edildi. Hiçbir şey değişmedi.';return}
-  m.textContent='Yedek yükleniyor…';let n=0,no=0;
-  for(const b of items){
-   if(light){const t=match(b);if(!t){no++;continue}
-    if(b.sum)t.sum=b.sum;if(b.quiz)t.quiz=b.quiz;await put('books',t)}
-   else{await put('files',{id:b.id,data:await z.file('pdf/'+b.id+'.pdf').async('blob')});await put('books',b)}
-   n++;
-  }
-  m.textContent=n+' kitap geri yüklendi.'+(no?' '+no+' kitap için aynı PDF kütüphanede yok, önce o PDF’i ekleyip yedeği tekrar yükle.':'');renderLib();
- }catch(e){m.textContent='Yedek okunamadı: '+((e&&e.message)||'bozuk dosya')+'. Hiçbir şey silinmedi.'}
-}
-$('#bk').onclick=lightBackup;$('#rs').onclick=()=>$('#rf').click();
-$('#rf').onchange=()=>{const f=$('#rf').files[0];$('#rf').value='';if(f)restore(f)};
-
-/* Özet çıkarma */
-const PROMPT=`Aşağıda bir ders kitabının birkaç sayfasından alınan metin var. Her sayfa [Sayfa N] ile başlıyor.
-Görevin: Metinde konu anlatımı veya bilgi veren bölümler varsa, her konu için öğrenciye yönelik kısa bir özet çıkar. Sadece soru, test veya alıştırma olan kısımları atla. "page" değeri, konunun başladığı sayfanın numarası olsun. Özet çok kısa ve öz olsun: en fazla 2 kısa cümle (30 kelimeyi geçmesin), sadece en önemli kavram, tanım veya kuralı yaz. Giriş cümlesi, süslü anlatım ve tekrar kullanma. Sade Türkçe yaz, kitapta olmayan bilgi ekleme. Her konunun hangi üniteye (bölüme) ait olduğunu "unit" alanına, kitapta yazdığı şekliyle kısa yaz (örnek: "1. Ünite: Kuvvet ve Hareket"). Üniteyi sayfalardaki başlıklardan anla; başlık yoksa ünite bilgisini boş bırakma, önceki ünite bilgisini kullan.
-Sadece geçerli bir JSON dizisi döndür, başka hiçbir şey yazma. Biçim: [{"topic":"Konu başlığı","unit":"Ünite adı","summary":"Özet metni","page":12}]
-Konu anlatımı yoksa [] döndür.
-
-METİN:`;
-const PROMPT_IMG=(s,e)=>'Ekteki görseller bir ders kitabının ardışık sayfaları: sırasıyla sayfa '+s+' ile sayfa '+e+' arası. Görsellerdeki yazıları oku.\n'+PROMPT.split('\n').slice(1,4).join('\n');
-async function pageBlob(doc,n){const p=await doc.getPage(n),v=p.getViewport({scale:1}),vp=p.getViewport({scale:1600/Math.max(v.width,v.height)}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;return new Promise(r=>c.toBlob(r,'image/jpeg',.8))}
-const OP=(()=>{try{return JSON.parse(ls('sb-open')||'{}')}catch(e){return{}}})();
-function dt(key,def,cls,head,sub){
- const d=document.createElement('details');d.className=cls;d.open=key in OP?OP[key]:def;
- d.innerHTML='<summary><span></span><span class="n"></span></summary><div class="in"></div>';
- d.querySelector('summary span').textContent=head;d.querySelector('.n').textContent=sub;
- d.ontoggle=()=>{OP[key]=d.open;ls('sb-open',JSON.stringify(OP))};
- return d;
-}
-const NOUNIT='Ünite belirtilmemiş';
-function topicEl(b,s){
- const d=document.createElement('div');d.className='topic';d.innerHTML='<h3></h3><p></p><button class="lnk"></button>';
- d.querySelector('h3').textContent=s.topic;d.querySelector('p').textContent=s.summary;
- const bt=d.querySelector('button');bt.textContent='Kitapta göster (sayfa '+s.page+')';bt.onclick=()=>openBook(b.id,s.page);return d;
-}
-function unitsOf(b){
- const m=new Map();
- b.sum.slice().sort((x,y)=>x.page-y.page).forEach(s=>{const u=(s.unit||'').trim()||NOUNIT;if(!m.has(u))m.set(u,[]);m.get(u).push(s)});
- if(m.has(NOUNIT)&&m.size>1){const v=m.get(NOUNIT);m.delete(NOUNIT);m.set(NOUNIT,v)}
- return m;
-}
-async function renderSum(){
- const books=(await all('books')).filter(b=>b.sum&&b.sum.length),el=$('#sumlist');el.innerHTML='';
- if(!books.length){el.innerHTML='<p class="empty">Henüz özet yok. Kütüphanede bir kitabın altındaki “Özet çıkar” düğmesine bas.</p>';return}
- const bar=document.createElement('div');bar.className='row';bar.style.justifyContent='flex-start';
- bar.innerHTML='<button class="b" id="oa">Tümünü aç</button><button class="b" id="ca">Tümünü kapat</button>';el.append(bar);
- $('#oa').onclick=()=>$$('#sumlist details').forEach(d=>d.open=true);
- $('#ca').onclick=()=>$$('#sumlist details').forEach(d=>d.open=false);
- const g={};books.forEach(b=>(g[b.course]=g[b.course]||[]).push(b));
- Object.keys(g).sort(byTr).forEach(c=>{
-  const n=g[c].reduce((a,b)=>a+b.sum.length,0),cd=dt('c:'+c,false,'cs glass',c,n+' konu'+(g[c].length>1?' · '+g[c].length+' kitap':''));
-  g[c].forEach(b=>{
-   const bd=dt('b:'+b.id,g[c].length===1,'bk',b.title,b.sum.length+' konu'),box=bd.querySelector('.in'),us=unitsOf(b);
-   if(us.size===1&&us.has(NOUNIT)){
-    const p=document.createElement('p');p.className='soon';p.textContent='Bu kitabın özetleri üniteye ayrılmamış. “Özeti yenile” ile üniteli hâlini çıkarabilirsin.';box.append(p);
-    us.get(NOUNIT).forEach(s=>box.append(topicEl(b,s)));
-   }else us.forEach((arr,u)=>{const ud=dt('u:'+b.id+':'+u,us.size===1,'un',u,arr.length+' konu');arr.forEach(s=>ud.querySelector('.in').append(topicEl(b,s)));box.append(ud)});
-   cd.querySelector('.in').append(bd)});
-  el.append(cd)});
-}
-async function summarize(id){
- if(!cfg().k){alert(EM.nokey);$('[data-v="set"]').click();return}
- const meta=await get('books',id),file=await get('files',id),dlg=$('#prog'),tx=$('#ptxt');
- let doc;try{doc=await openPdf(file.data);file.data=null}catch(e){alert('Bu PDF açılamadı.');return}
- const rg=await new Promise(res=>{$('#r1').value=1;$('#r2').value=doc.numPages;$('#rhint').textContent='Kitap '+doc.numPages+' sayfa. Küçük bir aralıkla başlamak daha hızlıdır.';$('#rcancel').onclick=()=>{$('#rng').close();res(null)};$('#rok').onclick=()=>{$('#rng').close();res([+$('#r1').value,+$('#r2').value])};$('#rng').showModal()});
- if(!rg)return;
- const from=Math.max(1,Math.min(rg[0]||1,doc.numPages)),to=Math.max(from,Math.min(rg[1]||doc.numPages,doc.numPages));
- let ctl=null,stop=false,out=(meta.sum||[]).filter(x=>x.page<from||x.page>to),msg='';
- let lastUnit=((out.filter(x=>x.page<from&&x.unit).sort((a,b)=>b.page-a.page)[0])||{}).unit||'';
- $('#pcancel').onclick=()=>{stop=true;if(ctl)ctl.abort()};$('#prog').oncancel=e=>e.preventDefault();
- tx.textContent='Başlıyor…';dlg.showModal();onWait=t=>{tx.textContent=t};
- try{
-  let IMG=false,STEP=10;
-  {let pt=0;const pe=Math.min(from+3,to);
-   for(let n=from;n<=pe;n++){const c=await(await doc.getPage(n)).getTextContent();pt+=c.items.map(i=>i.str).join('').length}
-   if(pt<60*(pe-from+1)){IMG=true;STEP=4}}
-  for(let s=from;s<=to&&!stop;s+=STEP){
-   const e=Math.min(s+STEP-1,to);let parts;const H=lastUnit?'Önceki sayfalarda devam eden ünite: "'+lastUnit+'". Bu sayfalarda yeni bir ünite başlığı yoksa bu üniteyi kullan.\n':'';
-   tx.textContent='Sayfa '+s+'–'+e+' işleniyor (toplam '+doc.numPages+' sayfa)…';
-   if(IMG){parts=[{text:H+PROMPT_IMG(s,e)}];for(let n=s;n<=e;n++)parts.push({inline_data:{mime_type:'image/jpeg',data:await b64(await pageBlob(doc,n))}})}
-   else{let text='';for(let n=s;n<=e;n++){const c=await(await doc.getPage(n)).getTextContent();text+='\n[Sayfa '+n+']\n'+c.items.map(i=>i.str).join(' ').replace(/\s+/g,' ').trim()}
-    if(text.replace(/\[Sayfa \d+\]/g,'').trim().length<300)continue;parts=[{text:H+PROMPT+text.slice(0,24000)}]}
-   ctl=new AbortController();
-   let r;try{r=await gem(parts,ctl.signal)}catch(er){if(er&&er.code==='json')continue;throw er}
-   (Array.isArray(r)?r:[]).forEach(x=>{if(x&&x.topic&&x.summary){const p=Math.round(+x.page);const u=String(x.unit||'').trim();if(u)lastUnit=u;out.push({topic:String(x.topic),unit:u,summary:String(x.summary),page:p>=s&&p<=e?p:s})}});
-   if(out.length){meta.sum=out.slice();await put('books',meta)}
-  }
- }catch(e){msg=emsg(e)}
- onWait=null;dlg.close();freePdf(doc);await renderLib();
- if(msg)alert(msg);else if(!out.length&&!stop)alert('Bu kitapta konu anlatımı bulunamadı.');
- if(out.length){OP['c:'+meta.course]=true;OP['b:'+id]=true;ls('sb-open',JSON.stringify(OP));$('[data-v="sum"]').click()}
-}
-
-/* Quiz */
-const PQ=(n,o,t)=>`Aşağıda bir ders kitabından çıkarılmış numaralı konu özetleri var. Bunlara dayanarak bir öğrenci için ${n} soruluk quiz hazırla.
-Kurallar: Sadece verilen özetlerdeki bilgiyi kullan. Soruların ${n-o} tanesi çoktan seçmeli ("mc", 4 şık, tek doğru cevap), ${o} tanesi yorum sorusu ("open") olsun; yorum soruları öğrencinin konuyu kendi cümleleriyle anlatmasını veya bir örneğe uygulamasını istesin. Konular karışık olsun, sade Türkçe kullan.
-Sadece geçerli bir JSON dizisi döndür, başka hiçbir şey yazma. Biçimler:
-{"type":"mc","t":1,"q":"Soru","options":["A","B","C","D"],"answer":0,"explain":"Tek cümlelik açıklama"}
-{"type":"open","t":2,"q":"Soru","model":"Kısa örnek cevap"}
-"t" ilgili konunun numarasıdır, "answer" doğru şıkkın sırasıdır (0-3).
-
-KONULAR:
-${t}`;
-function rvBlock(title,items){
- if(!items||!items.length){const p=document.createElement('p');p.className='soon';p.textContent=title;return p}
- const d=document.createElement('details');d.className='rv';d.innerHTML='<summary></summary><div class="in"></div>';d.querySelector('summary').textContent=title;
- items.forEach(x=>{const p=document.createElement('p');p.className='soon';p.textContent=(x.ok?'✓ ':'✗ ')+x.q+(x.ok?'':'  Cevabın: '+x.a+'. Doğrusu: '+x.r+'.'+(x.e?' '+x.e:''));d.querySelector('.in').append(p)});
- return d;
-}
-let QZ=null;
-async function renderQuiz(){
- const el=$('#qbox');QZ=null;
- const books=(await all('books')).filter(b=>b.sum&&b.sum.length);
- if(!books.length){el.innerHTML='<p class="empty">Quiz için önce bir kitaptan özet çıkarman gerekiyor. Kütüphanede “Özet çıkar” düğmesini kullan.</p>';return}
- el.innerHTML='<div class="card glass"><label>Kitap<select id="qb"></select></label><label>Konular</label><div id="qt"></div><label>Soru sayısı<select id="qn"><option>5</option><option>10</option></select></label><div class="row"><button class="b p" id="qgo">Quiz başlat</button></div><p id="qmsg" class="soon"></p></div><div id="qhist"></div>';
- const sel=$('#qb');books.forEach(b=>{const o=document.createElement('option');o.value=b.id;o.textContent=b.course+' · '+b.title;sel.append(o)});
- const fill=()=>{const b=books.find(x=>x.id===sel.value);$('#qt').innerHTML='';
-  const us=unitsOf(b),plain=us.size===1&&us.has(NOUNIT);
-  us.forEach((arr,u)=>{
-   const kids=[];let uh=null;
-   if(!plain){uh=document.createElement('label');uh.className='chk';uh.innerHTML='<input type="checkbox" checked class="ucb"><b></b>';uh.querySelector('b').textContent=u;$('#qt').append(uh)}
-   arr.forEach(s=>{const l=document.createElement('label');l.className='chk';if(!plain)l.style.marginLeft='26px';l.innerHTML='<input type="checkbox" checked><span></span>';l.firstChild.dataset.k=b.sum.indexOf(s);l.querySelector('span').textContent=s.topic;$('#qt').append(l);kids.push(l.firstChild)});
-   if(uh)uh.firstChild.onchange=()=>kids.forEach(k=>k.checked=uh.firstChild.checked);
-  });
-  const h=(b.quiz||[]).slice(-3).reverse();$('#qhist').innerHTML=h.length?'<h2>Son sonuçların</h2>':'';
-  h.forEach(r=>$('#qhist').append(rvBlock(new Date(r.d).toLocaleDateString('tr-TR')+': '+r.s+' / '+r.n,r.items)))};
- sel.onchange=fill;fill();
- $('#qgo').onclick=()=>startQuiz(books.find(x=>x.id===sel.value),+$('#qn').value);
-}
-async function startQuiz(b,n){
- const tops=$$('#qt input:checked:not(.ucb)').map(i=>b.sum[+i.dataset.k]),m=$('#qmsg');
- if(!tops.length){m.textContent='En az bir konu seç.';return}
- if(!cfg().k){m.textContent=EM.nokey;return}
- m.textContent='Sorular hazırlanıyor…';$('#qgo').disabled=true;onWait=t=>{m.textContent=t};
- try{
-  const t=tops.map((s,i)=>(i+1)+'. '+s.topic+': '+s.summary).join('\n'),r=await gem([{text:PQ(n,n>=10?2:1,t)}]);
-  const qs=(Array.isArray(r)?r:[]).filter(x=>x&&x.q&&tops[x.t-1]&&((x.type==='open'&&x.model)||(x.type==='mc'&&Array.isArray(x.options)&&x.options.length===4&&x.answer>=0&&x.answer<4)));
-  if(qs.length<2)throw{code:'json'};
-  qs.forEach(x=>{x.topic=tops[x.t-1];if(x.type==='mc'){const c=x.options[x.answer],o=x.options.slice().sort(()=>Math.random()-.5);x.options=o;x.answer=o.indexOf(c)}});
-  onWait=null;QZ={b,qs,i:0,s:0,wrong:[],log:[]};showQ();
- }catch(e){onWait=null;m.textContent=emsg(e);$('#qgo').disabled=false}
-}
-function showQ(){
- const el=$('#qbox'),q=QZ.qs[QZ.i];
- if(!q){endQ();return}
- el.innerHTML='<p class="soon">Soru '+(QZ.i+1)+' / '+QZ.qs.length+'</p><div class="card glass"><h3 id="qq"></h3><div id="qa"></div><div id="qx"></div></div>';
- $('#qq').textContent=q.q;
- const next=()=>{const b=document.createElement('button');b.className='b p';b.textContent=QZ.i+1<QZ.qs.length?'Sonraki':'Sonucu gör';b.onclick=()=>{QZ.i++;showQ()};$('#qx').append(b)};
- const miss=()=>QZ.wrong.push(q.topic);
- if(q.type==='mc'){
-  q.options.forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
-   b.onclick=()=>{const bs=$$('.opt');bs.forEach(x=>x.disabled=true);bs[q.answer].classList.add('ok');
-    QZ.log.push({q:q.q,ok:k===q.answer,a:q.options[k],r:q.options[q.answer],e:q.explain||''});if(k===q.answer)QZ.s++;else{b.classList.add('no');miss()}
-    const p=document.createElement('p');p.textContent=q.explain||'';$('#qx').append(p);next()};
-   $('#qa').append(b)});
- }else{
-  $('#qa').innerHTML='<textarea id="qo" rows="4" placeholder="Cevabını kendi cümlelerinle yaz"></textarea>';
-  const sh=document.createElement('button');sh.className='b';sh.textContent='Örnek cevabı göster';
-  sh.onclick=()=>{sh.remove();$('#qo').disabled=true;const p=document.createElement('p');p.textContent='Örnek cevap: '+q.model;$('#qx').append(p);
-   [['Bildim',1],['Eksik kaldı',0]].forEach(([t,v])=>{const b=document.createElement('button');b.className='b';b.textContent=t;b.style.marginRight='8px';b.onclick=()=>{QZ.log.push({q:q.q,ok:!!v,a:'(kendi cevabın)',r:q.model,e:''});if(v)QZ.s++;else miss();QZ.i++;showQ()};$('#qx').append(b)})};
-  $('#qx').append(sh);
- }
-}
-async function endQ(){
- const {b,qs,s,wrong}=QZ,el=$('#qbox');
- el.innerHTML='<div class="card glass"><h3></h3><p id="qr" class="soon"></p><div id="qw"></div><div class="row"><button class="b p" id="qnew">Yeni quiz</button></div></div>';
- el.querySelector('h3').textContent='Sonuç: '+s+' / '+qs.length;
- const ws=[...new Set(wrong)];
- $('#qr').textContent=ws.length?'Şu konuları tekrar etmeni öneririm:':'Hepsini doğru yaptın, harika!';
- ws.forEach(t=>{const d=document.createElement('p'),bt=document.createElement('button');d.textContent=t.topic+' ';bt.className='lnk';bt.textContent='Kitapta göster (sayfa '+t.page+')';bt.onclick=()=>openBook(b.id,t.page);d.append(bt);$('#qw').append(d)});
- $('#qnew').onclick=()=>renderQuiz();$('#qw').after(rvBlock('Cevaplarını incele',QZ.log));
- try{const m=await get('books',b.id);m.quiz=(m.quiz||[]).concat([{d:Date.now(),s,n:qs.length,items:QZ.log}]).slice(-20);await put('books',m)}catch(e){}
-}
-
-/* PDF okuma (çizim yok) */
-let cur,pdf,page=1,zoom=1,tok=0,task=null;
-const pc=$('#pdfc'),stg=$('#stage');
-$('#prev').onclick=()=>go(page-1);$('#next').onclick=()=>go(page+1);
-$('#zo').onclick=()=>{zoom=Math.max(.5,zoom/1.25);show()};$('#zi').onclick=()=>{zoom=Math.min(3,zoom*1.25);show()};
-$('#fw').onclick=()=>{zoom=1;show()};
-$('#fp').onclick=async()=>{zoom=1;await show();const h=$('#wrap').offsetHeight,a=stg.clientHeight-100;zoom=Math.max(.5,Math.min(1,a/h));show()};
-$('#back').onclick=()=>{document.body.classList.remove('reading');freePdf(pdf);pdf=null;task=null;renderLib()};
-$('#ext').onclick=()=>{if(cur)sendPdf(cur.id)};
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(pdf)show()},250)});
-
-async function openBook(id,pg){
- const [meta,file]=await Promise.all([get('books',id),get('files',id)]);
- pdf=await openPdf(file.data);file.data=null;
- cur=meta;page=Math.min(pg||meta.last||1,pdf.numPages);zoom=meta.zoom||1;
- $('#rtitle').textContent=meta.title;document.body.classList.add('reading');show();
-}
-function go(n){if(!pdf||n<1||n>pdf.numPages)return;page=n;stg.scrollTop=0;show()}
-async function show(){
- const my=++tok;if(task){task.cancel();try{await task.promise}catch(e){}}
- const p=await pdf.getPage(page);if(my!==tok)return;
- const w=Math.max(200,stg.clientWidth-24)*zoom,sc=w/p.getViewport({scale:1}).width,vp=p.getViewport({scale:sc}),d=Math.min(devicePixelRatio||1,2,Math.sqrt(5e6/(vp.width*vp.height))),rp=p.getViewport({scale:sc*d});
- pc.width=Math.round(rp.width);pc.height=Math.round(rp.height);pc.style.width=vp.width+'px';pc.style.height=vp.height+'px';
- $('#wrap').style.width=vp.width+'px';$('#wrap').style.height=vp.height+'px';
- $('#pg').textContent=page+' / '+pdf.numPages;
- task=p.render({canvasContext:pc.getContext('2d'),viewport:rp});
- try{await task.promise}catch(e){return}
- const id=cur.id,pn=page,z=zoom;
- get('books',id).then(m=>{if(m){m.last=pn;m.zoom=z;return put('books',m)}}).catch(()=>{});
-}
-
-/* İki parmakla yakınlaştırma */
-let pz=null;
-const td=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)||1;
-stg.addEventListener('touchstart',e=>{
- if(e.touches.length!==2||!pdf)return;
- const r=$('#wrap').getBoundingClientRect(),cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2;
- pz={d:td(e),s:1,cx,cy,fx:(cx-r.left)/r.width,fy:(cy-r.top)/r.height};
- $('#wrap').style.transformOrigin=(pz.fx*100)+'% '+(pz.fy*100)+'%';
-},{passive:true});
-stg.addEventListener('touchmove',e=>{
- if(!pz||e.touches.length!==2)return;e.preventDefault();
- pz.s=Math.max(.4,Math.min(4,td(e)/pz.d));$('#wrap').style.transform='scale('+pz.s+')';
-},{passive:false});
-stg.addEventListener('touchend',async e=>{
- if(!pz||e.touches.length>=2)return;
- const g=pz;pz=null;$('#wrap').style.transform='';zoom=Math.max(.5,Math.min(3,zoom*g.s));await show();
- const w=$('#wrap').getBoundingClientRect();stg.scrollLeft+=w.left+g.fx*w.width-g.cx;stg.scrollTop+=w.top+g.fy*w.height-g.cy;
-});
-stg.addEventListener('touchcancel',()=>{pz=null;$('#wrap').style.transform=''});
-
-/* Başka uygulamada aç (Paylaş menüsü) */
-async function sendPdf(id){
- try{
-  const meta=await get('books',id),file=await get('files',id);
-  const name=(meta.title.replace(/[\\/:*?"<>|]+/g,' ').trim()||'kitap')+'.pdf',f=new File([file.data],name,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){
-   try{await navigator.share({files:[f],title:meta.title});return}catch(e){if(e&&e.name==='AbortError')return}
-  }
-  const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  toast('Paylaşım menüsü bu cihazda açılamadı, PDF indirildi. Samsung Notes’ta “PDF içe aktar” ile açabilirsin.');
- }catch(e){toast('PDF gönderilemedi: '+((e&&e.message)||e))}
-}
-$('#inkdel').onclick=async()=>{
- if(!confirm('Tüm eski çizim verileri kalıcı olarak silinecek. Kitapların ve özetlerin etkilenmez. Geri alınamaz. Devam edilsin mi?'))return;
- try{await tx('ink','readwrite',o=>o.clear());$('#inkcard').hidden=true;toast('Eski çizimler silindi.')}catch(e){toast('Silinemedi: '+((e&&e.message)||e))}
-};
-
-(async()=>{
- try{db=await openDb();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}renderLib()}
- catch(e){$('#shelf').innerHTML='<p class="empty">Bu tarayıcıda kayıt alanı açılamadı. Gizli sekmeyi kapatıp tekrar dene.</p>'}
-})();
+home();
 </script>
 </body>
 </html>
