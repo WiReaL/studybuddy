@@ -52,6 +52,7 @@ const S={
 "Biyoloji":["🌱","#d9f3b8","Hücre","Hücre zarı madde giriş çıkışını düzenler. Ribozom protein üretir. Mitokondri oksijenli solunumla ATP üretir.","Protein üretimi nerede yapılır?",["Ribozom","Hücre zarı","Koful","Lizozom"]]};
 const AYT={
 "Matematik":[
+[12,"Hazır veriler üzerinde çalışma","Hazır veri yorumlanırken kaynağa, örneklemin evreni temsil edip etmediğine ve grafiğin eksen aralıklarına bakılır."],
 [11,"Trigonometri","π radyan = 180°. sin²x + cos²x = 1. tan x = sin x / cos x (cos x ≠ 0). sin ve cos fonksiyonlarının periyodu 2π, tan fonksiyonunun periyodu π'dir."],
 [11,"Üstel ve logaritmik fonksiyonlar","y = logₐx ⇔ aʸ = x (a > 0, a ≠ 1, x > 0). logₐ(x·y) = logₐx + logₐy. logₐ(x/y) = logₐx − logₐy. logₐ(xⁿ) = n·logₐx (x, y > 0)."],
 [11,"Bileşke ve fonksiyonlarda işlemler","(f∘g)(x) = f(g(x)): önce g, sonra f uygulanır. (f+g)(x) = f(x) + g(x). f/g için g(x) ≠ 0 olmalıdır."],
@@ -62,6 +63,7 @@ const AYT={
 [12,"Geometrik cisimler","Prizma ve silindir hacmi: taban alanı·h. Piramit ve koni hacmi: taban alanı·h/3. Küre hacmi 4πr³/3, yüzey alanı 4πr²."],
 [12,"Limit ve türev","Limit, x bir değere yaklaşırken fonksiyonun yaklaştığı değerdir. Türev teğetin eğimidir. (xⁿ)' = n·xⁿ⁻¹. Bir aralıkta f'(x) > 0 ise fonksiyon artandır."]],
 "Fizik":[
+[11,"Aynalar ve mercekler","Düz aynada görüntü sanal, düz ve cisimle aynı boydadır. İnce kenarlı mercek paralel ışınları toplar, kalın kenarlı mercek dağıtır."],
 [11,"Kuvvet ve hareket","F net = m·a. Sürtünme: f = k·N. Yatay atışta yatay hız sabit, düşeyde ivme g'dir (hava direnci yok). Çembersel hareket: v = ω·r, ω = 2π/T, merkezcil kuvvet F = m·v²/r."],
 [11,"Elektrik ve manyetizma","Coulomb: F = k·q₁·q₂/d². Manyetik alanda hareketli yüke F = q·v·B·sinθ. İndüksiyon emk'si ε = −ΔΦ/Δt. İdeal transformatör: V₂/V₁ = N₂/N₁."],
 [11,"Optik","Kırılma: n₁·sinθ₁ = n₂·sinθ₂. Tam yansıma, ışık çok kırıcı ortamdan az kırıcıya sınır açısından büyük açıyla gelince olur. Fiber optik buna dayanır."],
@@ -70,12 +72,20 @@ const AYT={
 [12,"Dalgalar","v = λ·f. Girişim, dalgaların üst üste binmesidir. Kırınım, dalganın engel veya dar aralıktan geçerken yayılmasıdır."],
 [12,"Modern fizik","Foton enerjisi E = h·f. Fotoelektrik olayda en büyük kinetik enerji = h·f − eşik enerjisi. Kütle-enerji: E = m·c²."]],
 "Kimya":[
+[11,"Çözünürlük dengesi","AₘBₙ(k) ⇌ mAⁿ⁺ + nBᵐ⁻ için Kçç = [Aⁿ⁺]ᵐ·[Bᵐ⁻]ⁿ. Ortak iyon çözünürlüğü azaltır."],
 [11,"Tepkimelerde enerji ve hız","Ekzotermik tepkimede ΔH < 0, endotermikte ΔH > 0. Sıcaklık artışı ve katalizör tepkimeyi hızlandırır; katalizör ΔH'yi değiştirmez."],
 [11,"Denge ve asit-baz","aA + bB ⇌ cC + dD için K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ (saf katı ve sıvılar yazılmaz). pH = −log[H⁺]. 25 °C'ta pH + pOH = 14."],
 [11,"Sürdürülebilirlik","Yeşil hidrojen, yenilenebilir enerjiyle suyun elektrolizinden elde edilir. Mikroplastik, 5 mm'den küçük plastik parçacıktır."],
 [12,"Elektrokimya","Yükseltgenme anotta, indirgenme katotta olur. E°pil = E°katot − E°anot (indirgenme potansiyelleriyle)."],
 [12,"Organik bileşikler","Açık zincirli hidrokarbonlarda alkan CₙH₂ₙ₊₂, tek çift bağlı alken CₙH₂ₙ, tek üçlü bağlı alkin CₙH₂ₙ₋₂. Alkol −OH, karboksilik asit −COOH grubu taşır."]],
 "Biyoloji":[
+[11,"Duyu organları","Reseptörler uyarıyı algılar. Gözde çubuk hücreler loş ışığa, koni hücreleri renge duyarlıdır. Kulak işitme ve dengede görevlidir."],
+[11,"Destek ve hareket","Kas kasılırken aktin ve miyozin iplikleri birbiri üzerinde kayar; ATP ve kalsiyum iyonu gerekir."],
+[11,"Bağışıklık","Deri ve mukus ilk savunma hattıdır. B lenfositleri antikor üreten plazma hücrelerine dönüşür. Aşı aktif bağışıklık sağlar."],
+[11,"Boşaltım ve iç denge","Nefronda süzülme, geri emilim ve salgılama olur. ADH suyun geri emilimini artırır."],
+[12,"Eşeysiz ve eşeyli üreme","Eşeysiz üremede tek atadan genellikle genetik olarak aynı bireyler oluşur. Eşeyli üreme çeşitlilik sağlar."],
+[12,"Çiçek ve çimlenme","Erkek organ polen, dişi organ yumurta hücresi oluşumuyla görevlidir. Çimlenme için su, oksijen ve uygun sıcaklık gerekir."],
+[12,"Nükleik asitler ve gen ifadesi","DNA yarı korunumlu eşlenir. Transkripsiyonda DNA'dan RNA, translasyonda mRNA bilgisinden protein üretilir."],
 [11,"Sinir sistemi","Nöronda uyartı genellikle dendrit → hücre gövdesi → akson yönünde ilerler. Sinapsta iletim çoğunlukla nörotransmitterlerle olur. Refleks hızlı ve istemsiz tepkidir."],
 [11,"Bitkilerde tepki","Oksin hücre uzamasını, giberellin boy uzaması ve çimlenmeyi, etilen meyve olgunlaşmasını etkiler. Tropizma uyaranın yönüne bağlıdır, nasti bağlı değildir."],
 [11,"Homeostazi","İç dengenin korunmasıdır; çoğunlukla negatif geri bildirimle sağlanır. İnsülin kan şekerini düşürür, glukagon yükseltir."],
