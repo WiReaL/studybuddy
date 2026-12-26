@@ -111,6 +111,7 @@ document.addEventListener("touchmove",e=>{const x=e.touches[0].clientX,l=e.targe
 $("backup").onclick=()=>{const all=load();if(!all.length)return alert("Henüz yedeklenecek not yok.");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:"application/json"}));a.download="studybuddy-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
 $("restore").onclick=()=>$("file").click();
 $("file").onchange=async()=>{const file=$("file").files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(n=>n&&Number.isSafeInteger(n.id)&&typeof n.s==="string"))throw 0;const all=load(),have=new Set(all.map(n=>n.id)),extra=data.filter(n=>!have.has(n.id));if(save([...all,...extra].sort((x,y)=>x.id-y.id))){draw();alert(extra.length+" not geri yüklendi.")}}catch{alert("Bu dosya StudyBuddy yedeği değil. Yedek al ile inen dosyayı seç.")}$("file").value=""};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 draw();
 document.querySelectorAll(".line").forEach(l=>push(l,40));
 </script>
