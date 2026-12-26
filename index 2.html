@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9cfc0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#35302c" media="(prefers-color-scheme:dark)">
+<title>StudyBuddy</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap">
+<style>
+:root{--bg:#d9cfc0;--card:#fffaf2;--ink:#45352a;--line:#d8c5aa;--accent:#8a5a30;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#35302c;--card:#4b4038;--ink:#f7efe3;--line:#75634f;--accent:#e9b872;--on:#33230f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+h1,h2{margin:0}
+button,input,select{font:inherit;color:inherit;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 16px}
+button{cursor:pointer;font-weight:800}
+.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+section{margin:6px 0 18px}
+.title{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.line{display:flex;gap:22px;overflow-x:auto;padding:0 24px 24px;min-height:215px;background:linear-gradient(var(--rope),var(--rope)) 0 22px/100% 4px no-repeat}
+.postit{position:relative;flex:0 0 165px;height:165px;margin-top:30px;padding:16px 12px;border:0;border-radius:3px 3px 22px 3px;color:#2b2616;box-shadow:3px 8px 14px #0002;overflow:hidden;overflow-wrap:anywhere;transform-origin:50% -10px;transform:rotate(-2deg)}
+.postit:nth-child(even){transform:rotate(2.5deg)}
+.postit::before{content:"";position:absolute;top:-2px;left:calc(50% - 7px);width:14px;height:24px;border-radius:4px;background:#c98f55}
+.postit:active,.new{animation:swing .9s ease-out}
+@keyframes swing{20%{rotate:9deg}45%{rotate:-6deg}70%{rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.postit{animation:none!important}}
+img{max-width:100%;display:block;margin:auto}
+.postit b{display:block}
+.hide .f{filter:blur(9px)}
+.empty{align-self:center;margin-top:30px}
+dialog{width:min(640px,94vw);border:0;border-radius:28px;background:var(--card);color:var(--ink)}
+input,select{width:100%;margin:5px 0}
+canvas{width:100%;aspect-ratio:2;background:#fff3a6;border-radius:12px;touch-action:none;display:block}
+#big{padding:16px;border-radius:12px;color:#2b2616;text-align:center;font-size:22px;overflow-wrap:anywhere}
+body{min-height:100dvh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 0,#fff6,transparent 65%),#d9cfc0;background-attachment:fixed}
+@media(prefers-color-scheme:dark){body{background-color:#35302c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E")}}
+header,.title h2,.title button,dialog{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px #0002}
+header{margin:12px;border-radius:24px}
+.title h2{padding:2px 16px;border-radius:14px}
+dialog::backdrop{background:#0006}
+.line{min-height:235px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Crect width='14' height='12' fill='%23c49a68'/%3E%3Cpath d='M-14 12Q-6 9 0 0M0 12Q8 9 14 0M14 12Q22 9 28 0' fill='none' stroke='%23936a40' stroke-width='3'/%3E%3Cpath d='M0 2H14' stroke='%23fff' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M0 11H14' stroke='%23000' stroke-opacity='.3' stroke-width='3'/%3E%3C/svg%3E") 0 18px repeat-x local;filter:drop-shadow(0 7px 4px #0003)}
+.postit{overflow:visible;transform:rotate(calc(-1.5deg + var(--a,0deg)));box-shadow:4px 10px 14px #0003;background-image:linear-gradient(160deg,#fff6,transparent 45%,#0000000f)}
+.postit:nth-child(even){transform:rotate(calc(2deg + var(--a,0deg)))}
+.postit>div{overflow:hidden;max-height:90px}
+.postit::before{top:-22px;left:calc(50% - 9px);width:18px;height:46px;border-radius:3px;background:linear-gradient(transparent 44%,#777 45% 55%,transparent 56%),linear-gradient(90deg,#a9713c,#e8bd80 40%,#c38d52 48%,#6e4624 50%,#dcae72 54%,#94612f);box-shadow:2px 3px 4px #0005}
+.line:has(.empty){min-height:125px}
+.empty{opacity:.75}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 18px calc(36px + env(safe-area-inset-bottom))}
+header{margin-top:calc(12px + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<header><h1>StudyBuddy</h1><button id="test" aria-pressed="false">Kendini dene</button></header>
+<main id="app"></main>
+<footer><button id="backup">Yedek al</button><button id="restore">Yedeği geri yükle</button><input type="file" id="file" accept=".json,application/json" hidden></footer>
+<dialog id="ed">
+<select id="ds" aria-label="Ders"></select>
+<canvas id="cv" width="800" height="400" aria-label="Formülü kalemle yaz"></canvas>
+<p><button id="undo">Geri al</button> <button id="clear">Temizle</button></p>
+<input id="f" placeholder="İstersen formülü klavyeyle yaz">
+<input id="a" placeholder="Ne işe yarar?">
+<p><button class="on" id="ok">İpe as</button> <button id="cancel">Vazgeç</button></p>
+</dialog>
+<dialog id="view"><div id="big"></div><p><button class="on" id="close">Kapat</button> <button id="del">Sil</button></p></dialog>
+<script>
+const S={Matematik:"📐",Fizik:"🧲",Kimya:"🧪",Biyoloji:"🌱"},colors=["#fff09a","#ffc9d9","#cdf0b8","#c5e3ff"];
+const $=id=>document.getElementById(id);
+const load=()=>{try{return JSON.parse(localStorage.getItem("sb2_notes"))??[]}catch{return[]}};
+const save=v=>{try{localStorage.setItem("sb2_notes",JSON.stringify(v));return true}catch{alert("Kaydedilemedi. Cihazda depolama dolu veya kapalı olabilir.");return false}};
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const body=n=>`<div class="f">${n.img?.startsWith("data:image/")?`<img src="${esc(n.img)}" alt="El yazısı formül">`:""}<b>${esc(n.f)}</b></div><div>${esc(n.a)}</div>`;
+let testing=false,open=null,fresh=0;
+
+function draw(){
+ const all=load(),names=[...new Set([...Object.keys(S),...all.map(n=>n.s)])];
+ $("app").innerHTML=names.map(s=>{const mine=all.filter(n=>n.s===s).reverse();return`<section><div class="title"><h2>${S[s]||"📌"} ${esc(s)}</h2><button data-add="${esc(s)}">Not as</button></div><div class="line">${mine.map(n=>`<button class="postit ${testing?"hide":""} ${n.id===fresh?"new":""}" style="background:${colors[n.id%4]}" data-id="${n.id}">${body(n)}</button>`).join("")||'<p class="empty">Bu ip boş. İlk notunu as.</p>'}</div></section>`}).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+ document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
+  if(b.classList.contains("hide"))return b.classList.remove("hide");
+  const n=load().find(n=>n.id==b.dataset.id);open=n.id;$("big").innerHTML=body(n);$("big").style.background=colors[n.id%4];$("view").showModal()});
+}
+$("test").onclick=()=>{testing=!testing;$("test").classList.toggle("on",testing);$("test").setAttribute("aria-pressed",testing);$("test").textContent=testing?"Denemeyi bitir":"Kendini dene";draw()};
+$("close").onclick=()=>$("view").close();
+$("del").onclick=()=>{if(confirm("Bu not silinsin mi?")&&save(load().filter(n=>n.id!==open))){$("view").close();draw()}};
+
+const cv=$("cv"),c=cv.getContext("2d");
+let strokes=[],down=false,penSeen=false;
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*400/r.height]};
+cv.onpointerdown=e=>{if(e.pointerType==="pen")penSeen=true;if(!e.isPrimary||(penSeen&&e.pointerType==="touch"))return;cv.setPointerCapture(e.pointerId);strokes.push(c.getImageData(0,0,800,400));if(strokes.length>20)strokes.shift();down=e.pointerId;c.lineWidth=5;c.lineCap=c.lineJoin="round";c.strokeStyle="#242047";c.beginPath();const[x,y]=pos(e);c.moveTo(x,y);c.lineTo(x+.1,y);c.stroke()};
+cv.onpointermove=e=>{if(down!==e.pointerId)return;c.lineTo(...pos(e));c.stroke()};
+cv.onpointerup=cv.onpointercancel=e=>{if(down===e.pointerId)down=false};
+$("undo").onclick=()=>{const p=strokes.pop();if(p)c.putImageData(p,0,0)};
+$("clear").onclick=()=>{strokes.push(c.getImageData(0,0,800,400));c.clearRect(0,0,800,400)};
+$("ds").innerHTML=Object.keys(S).map(n=>`<option>${n}</option>`).join("");
+function add(s){c.clearRect(0,0,800,400);strokes=[];$("f").value=$("a").value="";$("ds").value=S[s]?s:"Matematik";$("ed").showModal()}
+$("cancel").onclick=()=>$("ed").close();
+$("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%4===3&&v),f=$("f").value.trim();if(!drawn&&!f)return alert("Önce formülü yaz.");const id=Date.now();if(save([...load(),{id,s:$("ds").value,f,a:$("a").value.trim(),img:drawn?cv.toDataURL():""}])){fresh=id;$("ed").close();draw()}};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let moving=false,lastX=0;
+function push(line,dx){if(calm||!line)return;line.querySelectorAll(".postit").forEach((p,i)=>p.v=Math.max(-4,Math.min(4,(p.v||0)-dx*(.04-(i%3)*.008))));if(!moving){moving=true;requestAnimationFrame(swing)}}
+function swing(){moving=false;document.querySelectorAll(".postit").forEach((p,i)=>{if(p.v===undefined)return;p.v=(p.v-(p.ang||0)*(.02+(i%4)*.003))*.96;p.ang=Math.max(-16,Math.min(16,(p.ang||0)+p.v));p.style.setProperty("--a",p.ang+"deg");if(Math.abs(p.v)>.02||Math.abs(p.ang)>.1)moving=true});if(moving)requestAnimationFrame(swing)}
+document.addEventListener("scroll",e=>{const l=e.target;if(l.classList?.contains("line")){push(l,l.scrollLeft-(l.last||0));l.last=l.scrollLeft}},true);
+document.addEventListener("touchstart",e=>lastX=e.touches[0].clientX,{passive:true});
+document.addEventListener("touchmove",e=>{const x=e.touches[0].clientX,l=e.target.closest?.(".line");if(l&&l.scrollWidth<=l.clientWidth)push(l,lastX-x);lastX=x},{passive:true});
+$("backup").onclick=()=>{const all=load();if(!all.length)return alert("Henüz yedeklenecek not yok.");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:"application/json"}));a.download="studybuddy-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+$("restore").onclick=()=>$("file").click();
+$("file").onchange=async()=>{const file=$("file").files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(n=>n&&Number.isSafeInteger(n.id)&&typeof n.s==="string"))throw 0;const all=load(),have=new Set(all.map(n=>n.id)),extra=data.filter(n=>!have.has(n.id));if(save([...all,...extra].sort((x,y)=>x.id-y.id))){draw();alert(extra.length+" not geri yüklendi.")}}catch{alert("Bu dosya StudyBuddy yedeği değil. Yedek al ile inen dosyayı seç.")}$("file").value=""};
+draw();
+document.querySelectorAll(".line").forEach(l=>push(l,40));
+</script>
+</body>
+</html>
