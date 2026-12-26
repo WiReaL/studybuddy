@@ -32,6 +32,12 @@ dialog{width:min(640px,94vw);border:0;border-radius:28px;background:var(--card);
 input,select{width:100%;margin:5px 0}
 canvas{width:100%;aspect-ratio:2;background:#fff3a6;border-radius:12px;touch-action:none;display:block}
 #big{padding:16px;border-radius:12px;color:#2b2616;text-align:center;font-size:22px;overflow-wrap:anywhere}
+body{min-height:100dvh;background:radial-gradient(circle at 10% 15%,#ff9ec4aa,transparent 40%),radial-gradient(circle at 90% 30%,#7fd0ffaa,transparent 42%),radial-gradient(circle at 35% 85%,#b79bffaa,transparent 45%),radial-gradient(circle at 85% 90%,#9ff0c599,transparent 35%),var(--bg);background-attachment:fixed}
+section{margin:12px 12px 20px;padding-top:12px;border-radius:28px;overflow:hidden}
+section,header,dialog,button:not(.postit,.on){background-color:color-mix(in srgb,var(--card) 45%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid #ffffff66;box-shadow:inset 0 1px 0 #ffffff88,0 8px 28px #2e285222}
+header{margin:12px;border-radius:28px}
+dialog{background-color:color-mix(in srgb,var(--card) 78%,transparent)}
+dialog::backdrop{background:#1d184055;backdrop-filter:blur(6px)}
 </style>
 </head>
 <body>
