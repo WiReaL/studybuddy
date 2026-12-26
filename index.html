@@ -49,10 +49,40 @@ const S={
 "Matematik":["📐","#d9ceff","Sayılar","Aynı tabanlı üslü sayılar çarpılırken üsler toplanır: aᵐ·aⁿ = aᵐ⁺ⁿ. √a, karesi a olan negatif olmayan sayıdır (a ≥ 0).","2³ · 2² kaçtır?",["32","64","12","16"]],
 "Fizik":["🧲","#c6e6ff","Yoğunluk","Yoğunluk, birim hacimdeki kütledir: d = m / V. Sabit sıcaklık ve basınçta saf maddeler için ayırt edicidir.","Kütlesi 20 g, hacmi 10 cm³ olan cismin yoğunluğu kaç g/cm³ olur?",["2","200","10","0,5"]],
 "Kimya":["🧪","#c4f1df","Atomun yapısı","Çekirdekte proton ve nötron bulunur, elektronlar çekirdeğin çevresindedir. Atom numarası proton sayısıdır. Kütle numarası proton ve nötron sayılarının toplamıdır.","6 protonu ve 6 nötronu olan atomun kütle numarası kaçtır?",["12","6","36","0"]],
-"Biyoloji":["🌱","#d9f3b8","Hücre","Hücre zarı madde giriş çıkışını düzenler. Ribozom protein üretir. Mitokondri oksijenli solunumla ATP üretir.","Protein üretimi nerede yapılır?",["Ribozom","Hücre zarı","Koful","Lizozom"]],
-"Türkçe":["📚","#ffd0d6","Paragrafta anlam","Konu, parçada neden söz edildiğidir. Ana düşünce, yazarın okura asıl vermek istediği yargıdır.","Yazarın asıl vermek istediği yargıya ne denir?",["Ana düşünce","Konu","Başlık","Örnek"]],
-"Tarih":["🏺","#ffe0b8","Tarihte zaman","Bir yüzyıl 100 yıldır. 1. yüzyıl 1-100 yıllarını, 15. yüzyıl 1401-1500 yıllarını kapsar.","1453 yılı hangi yüzyıldadır?",["15.","14.","16.","13."]],
-"Coğrafya":["🌍","#bfeef2","Konum","Paraleller Ekvator'a, meridyenler Greenwich'e göre numaralandırılır. Ardışık iki meridyen arasında 4 dakikalık yerel saat farkı vardır.","Aralarında 15 meridyen farkı olan iki yerin yerel saat farkı kaç dakikadır?",["60","15","30","4"]]};
+"Biyoloji":["🌱","#d9f3b8","Hücre","Hücre zarı madde giriş çıkışını düzenler. Ribozom protein üretir. Mitokondri oksijenli solunumla ATP üretir.","Protein üretimi nerede yapılır?",["Ribozom","Hücre zarı","Koful","Lizozom"]]};
+const AYT={
+"Matematik":[
+[11,"Trigonometri","π radyan = 180°. sin²x + cos²x = 1. tan x = sin x / cos x (cos x ≠ 0). sin ve cos fonksiyonlarının periyodu 2π, tan fonksiyonunun periyodu π'dir."],
+[11,"Üstel ve logaritmik fonksiyonlar","y = logₐx ⇔ aʸ = x (a > 0, a ≠ 1, x > 0). logₐ(x·y) = logₐx + logₐy. logₐ(x/y) = logₐx − logₐy. logₐ(xⁿ) = n·logₐx (x, y > 0)."],
+[11,"Bileşke ve fonksiyonlarda işlemler","(f∘g)(x) = f(g(x)): önce g, sonra f uygulanır. (f+g)(x) = f(x) + g(x). f/g için g(x) ≠ 0 olmalıdır."],
+[11,"Dörtgenler ve çokgenler","n kenarlı dışbükey çokgenin iç açıları toplamı (n−2)·180°, dış açıları toplamı 360°. Paralelkenar alanı a·h, yamuk alanı (a+c)·h/2, eşkenar dörtgen alanı e·f/2."],
+[11,"İki değişkenli veri","Serpme diyagramı iki nicel değişkenin ilişkisini gösterir. Korelasyon katsayısı r, −1 ile 1 arasındadır. Korelasyon tek başına neden-sonuç ilişkisi kanıtlamaz."],
+[12,"Polinom ve rasyonel fonksiyonlar","P(x) polinomunun x−a ile bölümünden kalan P(a)'dır. Rasyonel fonksiyon, paydayı sıfır yapan değerlerde tanımsızdır."],
+[12,"Çember ve daire","Çevre 2πr, alan πr². Merkez açı gördüğü yayın ölçüsüne eşittir; çevre açı gördüğü yayın yarısıdır."],
+[12,"Geometrik cisimler","Prizma ve silindir hacmi: taban alanı·h. Piramit ve koni hacmi: taban alanı·h/3. Küre hacmi 4πr³/3, yüzey alanı 4πr²."],
+[12,"Limit ve türev","Limit, x bir değere yaklaşırken fonksiyonun yaklaştığı değerdir. Türev teğetin eğimidir. (xⁿ)' = n·xⁿ⁻¹. Bir aralıkta f'(x) > 0 ise fonksiyon artandır."]],
+"Fizik":[
+[11,"Kuvvet ve hareket","F net = m·a. Sürtünme: f = k·N. Yatay atışta yatay hız sabit, düşeyde ivme g'dir (hava direnci yok). Çembersel hareket: v = ω·r, ω = 2π/T, merkezcil kuvvet F = m·v²/r."],
+[11,"Elektrik ve manyetizma","Coulomb: F = k·q₁·q₂/d². Manyetik alanda hareketli yüke F = q·v·B·sinθ. İndüksiyon emk'si ε = −ΔΦ/Δt. İdeal transformatör: V₂/V₁ = N₂/N₁."],
+[11,"Optik","Kırılma: n₁·sinθ₁ = n₂·sinθ₂. Tam yansıma, ışık çok kırıcı ortamdan az kırıcıya sınır açısından büyük açıyla gelince olur. Fiber optik buna dayanır."],
+[12,"Tork ve momentum","Tork τ = F·d (d: dönme eksenine dik uzaklık). Momentum p = m·v. İtme I = F·Δt = Δp."],
+[12,"Enerji","İş W = F·x·cosθ. Kinetik enerji m·v²/2, yer çekimi potansiyel enerjisi m·g·h. Sürtünmesiz sistemde mekanik enerji korunur."],
+[12,"Dalgalar","v = λ·f. Girişim, dalgaların üst üste binmesidir. Kırınım, dalganın engel veya dar aralıktan geçerken yayılmasıdır."],
+[12,"Modern fizik","Foton enerjisi E = h·f. Fotoelektrik olayda en büyük kinetik enerji = h·f − eşik enerjisi. Kütle-enerji: E = m·c²."]],
+"Kimya":[
+[11,"Tepkimelerde enerji ve hız","Ekzotermik tepkimede ΔH < 0, endotermikte ΔH > 0. Sıcaklık artışı ve katalizör tepkimeyi hızlandırır; katalizör ΔH'yi değiştirmez."],
+[11,"Denge ve asit-baz","aA + bB ⇌ cC + dD için K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ (saf katı ve sıvılar yazılmaz). pH = −log[H⁺]. 25 °C'ta pH + pOH = 14."],
+[11,"Sürdürülebilirlik","Yeşil hidrojen, yenilenebilir enerjiyle suyun elektrolizinden elde edilir. Mikroplastik, 5 mm'den küçük plastik parçacıktır."],
+[12,"Elektrokimya","Yükseltgenme anotta, indirgenme katotta olur. E°pil = E°katot − E°anot (indirgenme potansiyelleriyle)."],
+[12,"Organik bileşikler","Açık zincirli hidrokarbonlarda alkan CₙH₂ₙ₊₂, tek çift bağlı alken CₙH₂ₙ, tek üçlü bağlı alkin CₙH₂ₙ₋₂. Alkol −OH, karboksilik asit −COOH grubu taşır."]],
+"Biyoloji":[
+[11,"Sinir sistemi","Nöronda uyartı genellikle dendrit → hücre gövdesi → akson yönünde ilerler. Sinapsta iletim çoğunlukla nörotransmitterlerle olur. Refleks hızlı ve istemsiz tepkidir."],
+[11,"Bitkilerde tepki","Oksin hücre uzamasını, giberellin boy uzaması ve çimlenmeyi, etilen meyve olgunlaşmasını etkiler. Tropizma uyaranın yönüne bağlıdır, nasti bağlı değildir."],
+[11,"Homeostazi","İç dengenin korunmasıdır; çoğunlukla negatif geri bildirimle sağlanır. İnsülin kan şekerini düşürür, glukagon yükseltir."],
+[12,"Hücre bölünmeleri","Mitoz genetik olarak aynı iki hücre oluşturur. Mayoz kromozom sayısını yarıya indirir ve dört hücre oluşturur."],
+[12,"Kalıtım","Aa × Aa çaprazlamasında genotip oranı 1:2:1, tam baskınlıkta fenotip oranı 3:1'dir."],
+[12,"Biyoteknoloji","PCR, DNA'nın belirli bir bölgesini çoğaltır. Rekombinant DNA, farklı kaynaklardan DNA'ların birleştirilmesiyle oluşur."]]};
+let note="",topic=-1;
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert("Kaydedilemedi. Cihazda depolama dolu veya kapalı olabilir.");return false}};
@@ -63,19 +93,24 @@ function home(){
  subject="";
  $("app").innerHTML=`<h1>Kütüphanem ✨</h1><div class="grid">${Object.entries(S).map(([n,x])=>`<button class="tile" style="background:${x[1]}" data-s="${n}"><span>${x[0]}</span>${n}</button>`).join("")}</div>
  <details class="box"><summary>Quiz ayarı</summary><input id="key" type="password" placeholder="Gemini anahtarı" value="${esc(load("sb2_key",""))}"><button id="sk">Anahtarı kaydet</button></details>`;
- document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{subject=b.dataset.s;level="TYT";page()});
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{subject=b.dataset.s;level="AYT";topic=-1;page()});
  $("sk").onclick=()=>{if(save("sb2_key",$("key").value.trim()))$("sk").textContent="Kaydedildi"};
  drawNotes();
 }
 
 function page(){
- const x=S[subject];
- $("app").innerHTML=`<button id="back">Kütüphaneye dön</button><h1>${x[0]} ${subject}</h1><p>${["TYT","AYT"].map(l=>`<button class="${l===level?"on":""}" data-l="${l}">${l}</button>`).join(" ")}</p>`+
- (level==="TYT"?`<div class="box"><h3>${x[2]}</h3><p>${x[3]}</p><small>Örnek nottur, resmî programla karşılaştırılmadı.</small></div><button class="on" id="quiz">Quiz başlat</button><div id="q"></div>`:`<div class="box"><p>AYT notları yakında eklenecek.</p></div>`);
+ const x=S[subject],t=level==="TYT"?[9,x[2],x[3]]:AYT[subject][topic];
+ note=t?t[2]:"";
+ let body;
+ if(t)body=(level==="AYT"?'<button id="list">Konulara dön</button>':'')+`<div class="box"><h3>${t[1]}</h3><p>${t[2]}</p><small>Kısa özet; resmî programla karşılaştırılmadı.</small></div><button class="on" id="quiz">Quiz başlat</button><div id="q"></div>`;
+ else body=[11,12].map(g=>`<h3>${g}. sınıf</h3>`+AYT[subject].map((y,i)=>y[0]===g?`<button class="opt" data-t="${i}">${y[1]}</button>`:"").join("")).join("");
+ $("app").innerHTML=`<button id="back">Kütüphaneye dön</button><h1>${x[0]} ${subject}</h1><p>${["TYT","AYT"].map(l=>`<button class="${l===level?"on":""}" data-l="${l}">${l}</button>`).join(" ")}</p>`+body;
  $("app").scrollTop=0;
  $("back").onclick=home;
- document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;page()});
- if(level==="TYT")$("quiz").onclick=startQuiz;
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;topic=-1;page()});
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{topic=+b.dataset.t;page()});
+ if($("list"))$("list").onclick=()=>{topic=-1;page()};
+ if(t)$("quiz").onclick=startQuiz;
  drawNotes();
 }
 
@@ -101,10 +136,11 @@ $("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%
 
 async function startQuiz(){
  const box=$("q"),btn=$("quiz"),x=S[subject],key=load("sb2_key","");
+ if(!key&&level==="AYT"){box.textContent="Bu konuda hazır soru yok.";return}
  if(!key)return show(box,[{s:x[4],o:x[5],d:0}],"Hazır örnek soru.");
  btn.disabled=true;box.textContent="Sorular hazırlanıyor…";
  try{
-  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:`Bu nota göre temel seviyede 3 Türkçe çoktan seçmeli soru yaz. Yalnızca JSON dizi döndür: [{"s":"soru","o":["4 seçenek"],"d":doğru seçeneğin sırası (0-3)}]\n${x[3]}`}]}],generationConfig:{responseMimeType:"application/json"}})});
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:`Bu nota göre temel seviyede 3 Türkçe çoktan seçmeli soru yaz. Yalnızca JSON dizi döndür: [{"s":"soru","o":["4 seçenek"],"d":doğru seçeneğin sırası (0-3)}]\n${note}`}]}],generationConfig:{responseMimeType:"application/json"}})});
   if(!r.ok)throw new Error("Hata kodu "+r.status);
   show(box,JSON.parse((await r.json()).candidates[0].content.parts[0].text),"Gemini soruları. Yanlış olabilir, kontrol et.");
  }catch(e){box.textContent="Sorular alınamadı. Anahtarını ve internetini kontrol et. ("+e.message+")"}
