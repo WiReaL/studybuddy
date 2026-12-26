@@ -2,12 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9cfc0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#35302c" media="(prefers-color-scheme:dark)">
 <title>StudyBuddy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap">
 <style>
-:root{--bg:#f3efff;--card:#fff;--ink:#2e2852;--line:#ded6f7;--rope:#a9825c;--accent:#6c52d9;--on:#fff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#191630;--card:#26224a;--ink:#f1eeff;--line:#403a70;--rope:#d0ab82;--accent:#b7a6ff;--on:#1d1840}}
+:root{--bg:#d9cfc0;--card:#fffaf2;--ink:#45352a;--line:#d8c5aa;--accent:#8a5a30;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#35302c;--card:#4b4038;--ink:#f7efe3;--line:#75634f;--accent:#e9b872;--on:#33230f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
 header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
@@ -38,16 +40,22 @@ header,.title h2,.title button,dialog{background:color-mix(in srgb,var(--card) 7
 header{margin:12px;border-radius:24px}
 .title h2{padding:2px 16px;border-radius:14px}
 dialog::backdrop{background:#0006}
-.line{min-height:235px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Crect y='2' width='16' height='10' fill='%23a87c4b'/%3E%3Cpath d='M-4 12L6 2M4 12L14 2M12 12L22 2' stroke='%23e0bd88' stroke-width='3.5'/%3E%3Cpath d='M0 12L10 2M8 12L18 2' stroke='%236e4a28' stroke-width='1.5'/%3E%3Cpath d='M0 3H16' stroke='%23fff' opacity='.35'/%3E%3Cpath d='M0 11H16' stroke='%23000' opacity='.3' stroke-width='2'/%3E%3C/svg%3E") 0 18px repeat-x local;filter:drop-shadow(0 7px 4px #0003)}
+.line{min-height:235px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Crect width='14' height='12' fill='%23c49a68'/%3E%3Cpath d='M-14 12Q-6 9 0 0M0 12Q8 9 14 0M14 12Q22 9 28 0' fill='none' stroke='%23936a40' stroke-width='3'/%3E%3Cpath d='M0 2H14' stroke='%23fff' stroke-opacity='.3' stroke-width='2'/%3E%3Cpath d='M0 11H14' stroke='%23000' stroke-opacity='.3' stroke-width='3'/%3E%3C/svg%3E") 0 18px repeat-x local;filter:drop-shadow(0 7px 4px #0003)}
 .postit{overflow:visible;transform:rotate(calc(-1.5deg + var(--a,0deg)));box-shadow:4px 10px 14px #0003;background-image:linear-gradient(160deg,#fff6,transparent 45%,#0000000f)}
 .postit:nth-child(even){transform:rotate(calc(2deg + var(--a,0deg)))}
 .postit>div{overflow:hidden;max-height:90px}
 .postit::before{top:-22px;left:calc(50% - 9px);width:18px;height:46px;border-radius:3px;background:linear-gradient(transparent 44%,#777 45% 55%,transparent 56%),linear-gradient(90deg,#a9713c,#e8bd80 40%,#c38d52 48%,#6e4624 50%,#dcae72 54%,#94612f);box-shadow:2px 3px 4px #0005}
+.line:has(.empty){min-height:125px}
+.empty{opacity:.75}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 18px calc(36px + env(safe-area-inset-bottom))}
+header{margin-top:calc(12px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
 <header><h1>StudyBuddy</h1><button id="test" aria-pressed="false">Kendini dene</button></header>
 <main id="app"></main>
+<footer><button id="backup">Yedek al</button><button id="restore">Yedeği geri yükle</button><input type="file" id="file" accept=".json,application/json" hidden></footer>
 <dialog id="ed">
 <select id="ds" aria-label="Ders"></select>
 <canvas id="cv" width="800" height="400" aria-label="Formülü kalemle yaz"></canvas>
@@ -97,6 +105,9 @@ function swing(){moving=false;document.querySelectorAll(".postit").forEach((p,i)
 document.addEventListener("scroll",e=>{const l=e.target;if(l.classList?.contains("line")){push(l,l.scrollLeft-(l.last||0));l.last=l.scrollLeft}},true);
 document.addEventListener("touchstart",e=>lastX=e.touches[0].clientX,{passive:true});
 document.addEventListener("touchmove",e=>{const x=e.touches[0].clientX,l=e.target.closest?.(".line");if(l&&l.scrollWidth<=l.clientWidth)push(l,lastX-x);lastX=x},{passive:true});
+$("backup").onclick=()=>{const all=load();if(!all.length)return alert("Henüz yedeklenecek not yok.");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(all)],{type:"application/json"}));a.download="studybuddy-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+$("restore").onclick=()=>$("file").click();
+$("file").onchange=async()=>{const file=$("file").files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(n=>n&&Number.isSafeInteger(n.id)&&typeof n.s==="string"))throw 0;const all=load(),have=new Set(all.map(n=>n.id)),extra=data.filter(n=>!have.has(n.id));if(save([...all,...extra].sort((x,y)=>x.id-y.id))){draw();alert(extra.length+" not geri yüklendi.")}}catch{alert("Bu dosya StudyBuddy yedeği değil. Yedek al ile inen dosyayı seç.")}$("file").value=""};
 draw();
 document.querySelectorAll(".line").forEach(l=>push(l,40));
 </script>
