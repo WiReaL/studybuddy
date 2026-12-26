@@ -6,130 +6,66 @@
 <title>StudyBuddy</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap">
 <style>
-:root{--bg:#f3efff;--card:#fff;--ink:#2e2852;--line:#ded6f7;--accent:#6c52d9;--on:#fff;--dock:#ffe9f1;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#191630;--card:#26224a;--ink:#f1eeff;--line:#403a70;--accent:#b7a6ff;--on:#1d1840;--dock:#33233f}}
+:root{--bg:#f3efff;--card:#fff;--ink:#2e2852;--line:#ded6f7;--rope:#a9825c;--accent:#6c52d9;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#191630;--card:#26224a;--ink:#f1eeff;--line:#403a70;--rope:#d0ab82;--accent:#b7a6ff;--on:#1d1840}}
 *{box-sizing:border-box}
-body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif}
-main{flex:1;overflow:auto;width:100%;max-width:900px;margin:auto;padding:18px}
-h1,h2,h3{line-height:1.25;margin:10px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+h1,h2{margin:0}
 button,input,select{font:inherit;color:inherit;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 16px}
 button{cursor:pointer;font-weight:800}
 .on{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
-.tile{height:140px;border:0;border-radius:28px;color:#2e2852;font-size:19px}
-.tile span{display:block;font-size:44px}
-.box{background:var(--card);border-radius:24px;padding:6px 18px 16px;margin:14px 0}
-#dock{height:34dvh;background:var(--dock);border-radius:32px 32px 0 0;padding:10px 18px;display:flex;flex-direction:column}
-.head{display:flex;justify-content:space-between;align-items:center}
-#notes{display:flex;gap:16px;overflow:auto;flex:1;padding:12px 4px}
-.postit{flex:0 0 190px;align-self:flex-start;color:#2b2616;padding:12px;border-radius:4px 4px 24px 4px;box-shadow:2px 6px 12px #0002;transform:rotate(-1.5deg);overflow-wrap:anywhere}
-.postit:nth-child(even){transform:rotate(1.5deg)}
-.postit img{width:100%}
-.postit button{background:none;border:0;padding:0;display:block;text-decoration:underline;color:#2b2616}
-.opt{display:block;width:100%;text-align:left;margin:6px 0}
-.right{border-color:#23945a}.wrong{border-color:#d0453d}
-input,select{width:100%;margin:5px 0}
+section{margin:6px 0 18px}
+.title{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.line{display:flex;gap:22px;overflow-x:auto;padding:0 24px 24px;min-height:215px;background:linear-gradient(var(--rope),var(--rope)) 0 22px/100% 4px no-repeat}
+.postit{position:relative;flex:0 0 165px;height:165px;margin-top:30px;padding:16px 12px;border:0;border-radius:3px 3px 22px 3px;color:#2b2616;box-shadow:3px 8px 14px #0002;overflow:hidden;overflow-wrap:anywhere;transform-origin:50% -10px;transform:rotate(-2deg)}
+.postit:nth-child(even){transform:rotate(2.5deg)}
+.postit::before{content:"";position:absolute;top:-2px;left:calc(50% - 7px);width:14px;height:24px;border-radius:4px;background:#c98f55}
+.postit:active,.new{animation:swing .9s ease-out}
+@keyframes swing{20%{rotate:9deg}45%{rotate:-6deg}70%{rotate:3deg}}
+@media(prefers-reduced-motion:reduce){.postit{animation:none!important}}
+img{max-width:100%;display:block;margin:auto}
+.postit b{display:block}
+.hide .f{filter:blur(9px)}
+.empty{align-self:center;margin-top:30px}
 dialog{width:min(640px,94vw);border:0;border-radius:28px;background:var(--card);color:var(--ink)}
+input,select{width:100%;margin:5px 0}
 canvas{width:100%;aspect-ratio:2;background:#fff3a6;border-radius:12px;touch-action:none;display:block}
+#big{padding:16px;border-radius:12px;color:#2b2616;text-align:center;font-size:22px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+<header><h1>StudyBuddy</h1><button id="test" aria-pressed="false">Kendini dene</button></header>
 <main id="app"></main>
-<section id="dock"><div class="head"><h2>Post-it'ler</h2><button class="on" id="new">Yeni post-it</button></div><div id="notes"></div></section>
 <dialog id="ed">
-<select id="ds"></select>
+<select id="ds" aria-label="Ders"></select>
 <canvas id="cv" width="800" height="400" aria-label="Formülü kalemle yaz"></canvas>
 <p><button id="undo">Geri al</button> <button id="clear">Temizle</button></p>
 <input id="f" placeholder="İstersen formülü klavyeyle yaz">
 <input id="a" placeholder="Ne işe yarar?">
-<p><button class="on" id="ok">Kaydet</button> <button id="cancel">Vazgeç</button></p>
+<p><button class="on" id="ok">İpe as</button> <button id="cancel">Vazgeç</button></p>
 </dialog>
+<dialog id="view"><div id="big"></div><p><button class="on" id="close">Kapat</button> <button id="del">Sil</button></p></dialog>
 <script>
-const S={
-"Matematik":["📐","#d9ceff","Sayılar","Aynı tabanlı üslü sayılar çarpılırken üsler toplanır: aᵐ·aⁿ = aᵐ⁺ⁿ. √a, karesi a olan negatif olmayan sayıdır (a ≥ 0).","2³ · 2² kaçtır?",["32","64","12","16"]],
-"Fizik":["🧲","#c6e6ff","Yoğunluk","Yoğunluk, birim hacimdeki kütledir: d = m / V. Sabit sıcaklık ve basınçta saf maddeler için ayırt edicidir.","Kütlesi 20 g, hacmi 10 cm³ olan cismin yoğunluğu kaç g/cm³ olur?",["2","200","10","0,5"]],
-"Kimya":["🧪","#c4f1df","Atomun yapısı","Çekirdekte proton ve nötron bulunur, elektronlar çekirdeğin çevresindedir. Atom numarası proton sayısıdır. Kütle numarası proton ve nötron sayılarının toplamıdır.","6 protonu ve 6 nötronu olan atomun kütle numarası kaçtır?",["12","6","36","0"]],
-"Biyoloji":["🌱","#d9f3b8","Hücre","Hücre zarı madde giriş çıkışını düzenler. Ribozom protein üretir. Mitokondri oksijenli solunumla ATP üretir.","Protein üretimi nerede yapılır?",["Ribozom","Hücre zarı","Koful","Lizozom"]]};
-const AYT={
-"Matematik":[
-[12,"Hazır veriler üzerinde çalışma","Hazır veri yorumlanırken kaynağa, örneklemin evreni temsil edip etmediğine ve grafiğin eksen aralıklarına bakılır."],
-[11,"Trigonometri","π radyan = 180°. sin²x + cos²x = 1. tan x = sin x / cos x (cos x ≠ 0). sin ve cos fonksiyonlarının periyodu 2π, tan fonksiyonunun periyodu π'dir."],
-[11,"Üstel ve logaritmik fonksiyonlar","y = logₐx ⇔ aʸ = x (a > 0, a ≠ 1, x > 0). logₐ(x·y) = logₐx + logₐy. logₐ(x/y) = logₐx − logₐy. logₐ(xⁿ) = n·logₐx (x, y > 0)."],
-[11,"Bileşke ve fonksiyonlarda işlemler","(f∘g)(x) = f(g(x)): önce g, sonra f uygulanır. (f+g)(x) = f(x) + g(x). f/g için g(x) ≠ 0 olmalıdır."],
-[11,"Dörtgenler ve çokgenler","n kenarlı dışbükey çokgenin iç açıları toplamı (n−2)·180°, dış açıları toplamı 360°. Paralelkenar alanı a·h, yamuk alanı (a+c)·h/2, eşkenar dörtgen alanı e·f/2."],
-[11,"İki değişkenli veri","Serpme diyagramı iki nicel değişkenin ilişkisini gösterir. Korelasyon katsayısı r, −1 ile 1 arasındadır. Korelasyon tek başına neden-sonuç ilişkisi kanıtlamaz."],
-[12,"Polinom ve rasyonel fonksiyonlar","P(x) polinomunun x−a ile bölümünden kalan P(a)'dır. Rasyonel fonksiyon, paydayı sıfır yapan değerlerde tanımsızdır."],
-[12,"Çember ve daire","Çevre 2πr, alan πr². Merkez açı gördüğü yayın ölçüsüne eşittir; çevre açı gördüğü yayın yarısıdır."],
-[12,"Geometrik cisimler","Prizma ve silindir hacmi: taban alanı·h. Piramit ve koni hacmi: taban alanı·h/3. Küre hacmi 4πr³/3, yüzey alanı 4πr²."],
-[12,"Limit ve türev","Limit, x bir değere yaklaşırken fonksiyonun yaklaştığı değerdir. Türev teğetin eğimidir. (xⁿ)' = n·xⁿ⁻¹. Bir aralıkta f'(x) > 0 ise fonksiyon artandır."]],
-"Fizik":[
-[11,"Aynalar ve mercekler","Düz aynada görüntü sanal, düz ve cisimle aynı boydadır. İnce kenarlı mercek paralel ışınları toplar, kalın kenarlı mercek dağıtır."],
-[11,"Kuvvet ve hareket","F net = m·a. Sürtünme: f = k·N. Yatay atışta yatay hız sabit, düşeyde ivme g'dir (hava direnci yok). Çembersel hareket: v = ω·r, ω = 2π/T, merkezcil kuvvet F = m·v²/r."],
-[11,"Elektrik ve manyetizma","Coulomb: F = k·q₁·q₂/d². Manyetik alanda hareketli yüke F = q·v·B·sinθ. İndüksiyon emk'si ε = −ΔΦ/Δt. İdeal transformatör: V₂/V₁ = N₂/N₁."],
-[11,"Optik","Kırılma: n₁·sinθ₁ = n₂·sinθ₂. Tam yansıma, ışık çok kırıcı ortamdan az kırıcıya sınır açısından büyük açıyla gelince olur. Fiber optik buna dayanır."],
-[12,"Tork ve momentum","Tork τ = F·d (d: dönme eksenine dik uzaklık). Momentum p = m·v. İtme I = F·Δt = Δp."],
-[12,"Enerji","İş W = F·x·cosθ. Kinetik enerji m·v²/2, yer çekimi potansiyel enerjisi m·g·h. Sürtünmesiz sistemde mekanik enerji korunur."],
-[12,"Dalgalar","v = λ·f. Girişim, dalgaların üst üste binmesidir. Kırınım, dalganın engel veya dar aralıktan geçerken yayılmasıdır."],
-[12,"Modern fizik","Foton enerjisi E = h·f. Fotoelektrik olayda en büyük kinetik enerji = h·f − eşik enerjisi. Kütle-enerji: E = m·c²."]],
-"Kimya":[
-[11,"Çözünürlük dengesi","AₘBₙ(k) ⇌ mAⁿ⁺ + nBᵐ⁻ için Kçç = [Aⁿ⁺]ᵐ·[Bᵐ⁻]ⁿ. Ortak iyon çözünürlüğü azaltır."],
-[11,"Tepkimelerde enerji ve hız","Ekzotermik tepkimede ΔH < 0, endotermikte ΔH > 0. Sıcaklık artışı ve katalizör tepkimeyi hızlandırır; katalizör ΔH'yi değiştirmez."],
-[11,"Denge ve asit-baz","aA + bB ⇌ cC + dD için K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ (saf katı ve sıvılar yazılmaz). pH = −log[H⁺]. 25 °C'ta pH + pOH = 14."],
-[11,"Sürdürülebilirlik","Yeşil hidrojen, yenilenebilir enerjiyle suyun elektrolizinden elde edilir. Mikroplastik, 5 mm'den küçük plastik parçacıktır."],
-[12,"Elektrokimya","Yükseltgenme anotta, indirgenme katotta olur. E°pil = E°katot − E°anot (indirgenme potansiyelleriyle)."],
-[12,"Organik bileşikler","Açık zincirli hidrokarbonlarda alkan CₙH₂ₙ₊₂, tek çift bağlı alken CₙH₂ₙ, tek üçlü bağlı alkin CₙH₂ₙ₋₂. Alkol −OH, karboksilik asit −COOH grubu taşır."]],
-"Biyoloji":[
-[11,"Duyu organları","Reseptörler uyarıyı algılar. Gözde çubuk hücreler loş ışığa, koni hücreleri renge duyarlıdır. Kulak işitme ve dengede görevlidir."],
-[11,"Destek ve hareket","Kas kasılırken aktin ve miyozin iplikleri birbiri üzerinde kayar; ATP ve kalsiyum iyonu gerekir."],
-[11,"Bağışıklık","Deri ve mukus ilk savunma hattıdır. B lenfositleri antikor üreten plazma hücrelerine dönüşür. Aşı aktif bağışıklık sağlar."],
-[11,"Boşaltım ve iç denge","Nefronda süzülme, geri emilim ve salgılama olur. ADH suyun geri emilimini artırır."],
-[12,"Eşeysiz ve eşeyli üreme","Eşeysiz üremede tek atadan genellikle genetik olarak aynı bireyler oluşur. Eşeyli üreme çeşitlilik sağlar."],
-[12,"Çiçek ve çimlenme","Erkek organ polen, dişi organ yumurta hücresi oluşumuyla görevlidir. Çimlenme için su, oksijen ve uygun sıcaklık gerekir."],
-[12,"Nükleik asitler ve gen ifadesi","DNA yarı korunumlu eşlenir. Transkripsiyonda DNA'dan RNA, translasyonda mRNA bilgisinden protein üretilir."],
-[11,"Sinir sistemi","Nöronda uyartı genellikle dendrit → hücre gövdesi → akson yönünde ilerler. Sinapsta iletim çoğunlukla nörotransmitterlerle olur. Refleks hızlı ve istemsiz tepkidir."],
-[11,"Bitkilerde tepki","Oksin hücre uzamasını, giberellin boy uzaması ve çimlenmeyi, etilen meyve olgunlaşmasını etkiler. Tropizma uyaranın yönüne bağlıdır, nasti bağlı değildir."],
-[11,"Homeostazi","İç dengenin korunmasıdır; çoğunlukla negatif geri bildirimle sağlanır. İnsülin kan şekerini düşürür, glukagon yükseltir."],
-[12,"Hücre bölünmeleri","Mitoz genetik olarak aynı iki hücre oluşturur. Mayoz kromozom sayısını yarıya indirir ve dört hücre oluşturur."],
-[12,"Kalıtım","Aa × Aa çaprazlamasında genotip oranı 1:2:1, tam baskınlıkta fenotip oranı 3:1'dir."],
-[12,"Biyoteknoloji","PCR, DNA'nın belirli bir bölgesini çoğaltır. Rekombinant DNA, farklı kaynaklardan DNA'ların birleştirilmesiyle oluşur."]]};
-let note="",topic=-1;
+const S={Matematik:"📐",Fizik:"🧲",Kimya:"🧪",Biyoloji:"🌱"},colors=["#fff09a","#ffc9d9","#cdf0b8","#c5e3ff"];
 const $=id=>document.getElementById(id);
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{alert("Kaydedilemedi. Cihazda depolama dolu veya kapalı olabilir.");return false}};
+const load=()=>{try{return JSON.parse(localStorage.getItem("sb2_notes"))??[]}catch{return[]}};
+const save=v=>{try{localStorage.setItem("sb2_notes",JSON.stringify(v));return true}catch{alert("Kaydedilemedi. Cihazda depolama dolu veya kapalı olabilir.");return false}};
 const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let subject="",level="TYT";
+const body=n=>`<div class="f">${n.img?.startsWith("data:image/")?`<img src="${esc(n.img)}" alt="El yazısı formül">`:""}<b>${esc(n.f)}</b></div><div>${esc(n.a)}</div>`;
+let testing=false,open=null,fresh=0;
 
-function home(){
- subject="";
- $("app").innerHTML=`<h1>Kütüphanem ✨</h1><div class="grid">${Object.entries(S).map(([n,x])=>`<button class="tile" style="background:${x[1]}" data-s="${n}"><span>${x[0]}</span>${n}</button>`).join("")}</div>
- <details class="box"><summary>Quiz ayarı</summary><input id="key" type="password" placeholder="Gemini anahtarı" value="${esc(load("sb2_key",""))}"><button id="sk">Anahtarı kaydet</button></details>`;
- document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{subject=b.dataset.s;level="AYT";topic=-1;page()});
- $("sk").onclick=()=>{if(save("sb2_key",$("key").value.trim()))$("sk").textContent="Kaydedildi"};
- drawNotes();
+function draw(){
+ const all=load(),names=[...new Set([...Object.keys(S),...all.map(n=>n.s)])];
+ $("app").innerHTML=names.map(s=>{const mine=all.filter(n=>n.s===s).reverse();return`<section><div class="title"><h2>${S[s]||"📌"} ${esc(s)}</h2><button data-add="${esc(s)}">Not as</button></div><div class="line">${mine.map(n=>`<button class="postit ${testing?"hide":""} ${n.id===fresh?"new":""}" style="background:${colors[n.id%4]}" data-id="${n.id}">${body(n)}</button>`).join("")||'<p class="empty">Bu ip boş. İlk notunu as.</p>'}</div></section>`}).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add));
+ document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{
+  if(b.classList.contains("hide"))return b.classList.remove("hide");
+  const n=load().find(n=>n.id==b.dataset.id);open=n.id;$("big").innerHTML=body(n);$("big").style.background=colors[n.id%4];$("view").showModal()});
 }
-
-function page(){
- const x=S[subject],t=level==="TYT"?[9,x[2],x[3]]:AYT[subject][topic];
- note=t?t[2]:"";
- let body;
- if(t)body=(level==="AYT"?'<button id="list">Konulara dön</button>':'')+`<div class="box"><h3>${t[1]}</h3><p>${t[2]}</p><small>Kısa özet; resmî programla karşılaştırılmadı.</small></div><button class="on" id="quiz">Quiz başlat</button><div id="q"></div>`;
- else body=[11,12].map(g=>`<h3>${g}. sınıf</h3>`+AYT[subject].map((y,i)=>y[0]===g?`<button class="opt" data-t="${i}">${y[1]}</button>`:"").join("")).join("");
- $("app").innerHTML=`<button id="back">Kütüphaneye dön</button><h1>${x[0]} ${subject}</h1><p>${["TYT","AYT"].map(l=>`<button class="${l===level?"on":""}" data-l="${l}">${l}</button>`).join(" ")}</p>`+body;
- $("app").scrollTop=0;
- $("back").onclick=home;
- document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{level=b.dataset.l;topic=-1;page()});
- document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{topic=+b.dataset.t;page()});
- if($("list"))$("list").onclick=()=>{topic=-1;page()};
- if(t)$("quiz").onclick=startQuiz;
- drawNotes();
-}
-
-function drawNotes(){
- const colors=["#fff09a","#ffc9d9","#cdf0b8","#c5e3ff"];
- const mine=load("sb2_notes",[]).filter(n=>!subject||n.s===subject).reverse();
- $("notes").innerHTML=mine.length?mine.map((n,i)=>`<div class="postit" style="background:${colors[i%4]}"><small>${esc(n.s)}</small>${n.img?.startsWith("data:image/")?`<img src="${esc(n.img)}" alt="El yazısı formül">`:""}<b>${esc(n.f)}</b><div>${esc(n.a)}</div><button data-d="${n.id}">Sil</button></div>`).join(""):"<p>Henüz post-it yok. İlk formülünü ekle 📝</p>";
- document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(confirm("Bu post-it silinsin mi?")){save("sb2_notes",load("sb2_notes",[]).filter(n=>n.id!=b.dataset.d));drawNotes()}});
-}
+$("test").onclick=()=>{testing=!testing;$("test").classList.toggle("on",testing);$("test").setAttribute("aria-pressed",testing);$("test").textContent=testing?"Denemeyi bitir":"Kendini dene";draw()};
+$("close").onclick=()=>$("view").close();
+$("del").onclick=()=>{if(confirm("Bu not silinsin mi?")&&save(load().filter(n=>n.id!==open))){$("view").close();draw()}};
 
 const cv=$("cv"),c=cv.getContext("2d");
 let strokes=[],down=false,penSeen=false;
@@ -140,28 +76,10 @@ cv.onpointerup=cv.onpointercancel=e=>{if(down===e.pointerId)down=false};
 $("undo").onclick=()=>{const p=strokes.pop();if(p)c.putImageData(p,0,0)};
 $("clear").onclick=()=>{strokes.push(c.getImageData(0,0,800,400));c.clearRect(0,0,800,400)};
 $("ds").innerHTML=Object.keys(S).map(n=>`<option>${n}</option>`).join("");
-$("new").onclick=()=>{c.clearRect(0,0,800,400);strokes=[];$("f").value=$("a").value="";$("ds").value=subject||"Matematik";$("ed").showModal()};
+function add(s){c.clearRect(0,0,800,400);strokes=[];$("f").value=$("a").value="";$("ds").value=S[s]?s:"Matematik";$("ed").showModal()}
 $("cancel").onclick=()=>$("ed").close();
-$("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%4===3&&v),f=$("f").value.trim();if(!drawn&&!f)return alert("Önce formülü yaz.");const all=load("sb2_notes",[]);all.push({id:Date.now(),s:$("ds").value,f,a:$("a").value.trim(),img:drawn?cv.toDataURL():""});if(save("sb2_notes",all)){$("ed").close();drawNotes()}};
-
-async function startQuiz(){
- const box=$("q"),btn=$("quiz"),x=S[subject],key=load("sb2_key","");
- if(!key&&level==="AYT"){box.textContent="Bu konuda hazır soru yok.";return}
- if(!key)return show(box,[{s:x[4],o:x[5],d:0}],"Hazır örnek soru.");
- btn.disabled=true;box.textContent="Sorular hazırlanıyor…";
- try{
-  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:`Bu nota göre temel seviyede 3 Türkçe çoktan seçmeli soru yaz. Yalnızca JSON dizi döndür: [{"s":"soru","o":["4 seçenek"],"d":doğru seçeneğin sırası (0-3)}]\n${note}`}]}],generationConfig:{responseMimeType:"application/json"}})});
-  if(!r.ok)throw new Error("Hata kodu "+r.status);
-  show(box,JSON.parse((await r.json()).candidates[0].content.parts[0].text),"Gemini soruları. Yanlış olabilir, kontrol et.");
- }catch(e){box.textContent="Sorular alınamadı. Anahtarını ve internetini kontrol et. ("+e.message+")"}
- btn.disabled=false;
-}
-
-function show(box,list,info){
- box.innerHTML=`<p><small>${info}</small></p>`+list.map((x,i)=>{const order=x.o.map((o,j)=>j).sort(()=>Math.random()-.5);return`<div class="box"><p>${i+1}. ${esc(x.s)}</p>${order.map(j=>`<button class="opt" data-q="${i}" data-j="${j}">${esc(x.o[j])}</button>`).join("")}</div>`}).join("");
- box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const d=list[b.dataset.q].d;b.parentNode.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.j===d){o.classList.add("right");o.append(" ✓")}});if(+b.dataset.j!==d){b.classList.add("wrong");b.append(" ✗")}});
-}
-home();
+$("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%4===3&&v),f=$("f").value.trim();if(!drawn&&!f)return alert("Önce formülü yaz.");const id=Date.now();if(save([...load(),{id,s:$("ds").value,f,a:$("a").value.trim(),img:drawn?cv.toDataURL():""}])){fresh=id;$("ed").close();draw()}};
+draw();
 </script>
 </body>
 </html>
