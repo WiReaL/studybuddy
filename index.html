@@ -32,12 +32,17 @@ dialog{width:min(640px,94vw);border:0;border-radius:28px;background:var(--card);
 input,select{width:100%;margin:5px 0}
 canvas{width:100%;aspect-ratio:2;background:#fff3a6;border-radius:12px;touch-action:none;display:block}
 #big{padding:16px;border-radius:12px;color:#2b2616;text-align:center;font-size:22px;overflow-wrap:anywhere}
-body{min-height:100dvh;background:radial-gradient(circle at 10% 15%,#ff9ec4aa,transparent 40%),radial-gradient(circle at 90% 30%,#7fd0ffaa,transparent 42%),radial-gradient(circle at 35% 85%,#b79bffaa,transparent 45%),radial-gradient(circle at 85% 90%,#9ff0c599,transparent 35%),var(--bg);background-attachment:fixed}
-section{margin:12px 12px 20px;padding-top:12px;border-radius:28px;overflow:hidden}
-section,header,dialog,button:not(.postit,.on){background-color:color-mix(in srgb,var(--card) 45%,transparent);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid #ffffff66;box-shadow:inset 0 1px 0 #ffffff88,0 8px 28px #2e285222}
-header{margin:12px;border-radius:28px}
-dialog{background-color:color-mix(in srgb,var(--card) 78%,transparent)}
-dialog::backdrop{background:#1d184055;backdrop-filter:blur(6px)}
+body{min-height:100dvh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"),radial-gradient(ellipse at 30% 0,#fff6,transparent 65%),#d9cfc0;background-attachment:fixed}
+@media(prefers-color-scheme:dark){body{background-color:#35302c;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E")}}
+header,.title h2,.title button,dialog{background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px #0002}
+header{margin:12px;border-radius:24px}
+.title h2{padding:2px 16px;border-radius:14px}
+dialog::backdrop{background:#0006}
+.line{min-height:235px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Crect y='2' width='16' height='10' fill='%23a87c4b'/%3E%3Cpath d='M-4 12L6 2M4 12L14 2M12 12L22 2' stroke='%23e0bd88' stroke-width='3.5'/%3E%3Cpath d='M0 12L10 2M8 12L18 2' stroke='%236e4a28' stroke-width='1.5'/%3E%3Cpath d='M0 3H16' stroke='%23fff' opacity='.35'/%3E%3Cpath d='M0 11H16' stroke='%23000' opacity='.3' stroke-width='2'/%3E%3C/svg%3E") 0 18px repeat-x local;filter:drop-shadow(0 7px 4px #0003)}
+.postit{overflow:visible;transform:rotate(calc(-1.5deg + var(--a,0deg)));box-shadow:4px 10px 14px #0003;background-image:linear-gradient(160deg,#fff6,transparent 45%,#0000000f)}
+.postit:nth-child(even){transform:rotate(calc(2deg + var(--a,0deg)))}
+.postit>div{overflow:hidden;max-height:90px}
+.postit::before{top:-22px;left:calc(50% - 9px);width:18px;height:46px;border-radius:3px;background:linear-gradient(transparent 44%,#777 45% 55%,transparent 56%),linear-gradient(90deg,#a9713c,#e8bd80 40%,#c38d52 48%,#6e4624 50%,#dcae72 54%,#94612f);box-shadow:2px 3px 4px #0005}
 </style>
 </head>
 <body>
@@ -85,7 +90,15 @@ $("ds").innerHTML=Object.keys(S).map(n=>`<option>${n}</option>`).join("");
 function add(s){c.clearRect(0,0,800,400);strokes=[];$("f").value=$("a").value="";$("ds").value=S[s]?s:"Matematik";$("ed").showModal()}
 $("cancel").onclick=()=>$("ed").close();
 $("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%4===3&&v),f=$("f").value.trim();if(!drawn&&!f)return alert("Önce formülü yaz.");const id=Date.now();if(save([...load(),{id,s:$("ds").value,f,a:$("a").value.trim(),img:drawn?cv.toDataURL():""}])){fresh=id;$("ed").close();draw()}};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let moving=false,lastX=0;
+function push(line,dx){if(calm||!line)return;line.querySelectorAll(".postit").forEach((p,i)=>p.v=Math.max(-4,Math.min(4,(p.v||0)-dx*(.04-(i%3)*.008))));if(!moving){moving=true;requestAnimationFrame(swing)}}
+function swing(){moving=false;document.querySelectorAll(".postit").forEach((p,i)=>{if(p.v===undefined)return;p.v=(p.v-(p.ang||0)*(.02+(i%4)*.003))*.96;p.ang=Math.max(-16,Math.min(16,(p.ang||0)+p.v));p.style.setProperty("--a",p.ang+"deg");if(Math.abs(p.v)>.02||Math.abs(p.ang)>.1)moving=true});if(moving)requestAnimationFrame(swing)}
+document.addEventListener("scroll",e=>{const l=e.target;if(l.classList?.contains("line")){push(l,l.scrollLeft-(l.last||0));l.last=l.scrollLeft}},true);
+document.addEventListener("touchstart",e=>lastX=e.touches[0].clientX,{passive:true});
+document.addEventListener("touchmove",e=>{const x=e.touches[0].clientX,l=e.target.closest?.(".line");if(l&&l.scrollWidth<=l.clientWidth)push(l,lastX-x);lastX=x},{passive:true});
 draw();
+document.querySelectorAll(".line").forEach(l=>push(l,40));
 </script>
 </body>
 </html>
