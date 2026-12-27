@@ -62,12 +62,12 @@ header{margin-top:calc(12px + env(safe-area-inset-top))}
 <dialog id="ed">
 <select id="ds" aria-label="Ders"></select>
 <canvas id="cv" width="800" height="400" aria-label="Formülü kalemle yaz"></canvas>
-<p><button id="undo">Geri al</button> <button id="clear">Temizle</button></p>
+<p><button id="undo">Geri al</button> <button id="eraser" aria-pressed="false">Silgi</button> <button id="clear">Temizle</button></p>
 <input id="f" placeholder="İstersen formülü klavyeyle yaz">
 <input id="a" placeholder="Ne işe yarar?">
 <p><button class="on" id="ok">İpe as</button> <button id="cancel">Vazgeç</button></p>
 </dialog>
-<dialog id="view"><div id="big"></div><p><button class="on" id="close">Kapat</button> <button id="del">Sil</button></p></dialog>
+<dialog id="view"><div id="big"></div><p><button class="on" id="close">Kapat</button> <button id="edit">Düzenle</button> <button id="del">Sil</button></p></dialog>
 <script>
 const S={Matematik:"📐",Fizik:"🧲",Kimya:"🧪",Biyoloji:"🌱"},colors=["#fff09a","#ffc9d9","#cdf0b8","#c5e3ff"];
 const $=id=>document.getElementById(id);
@@ -90,17 +90,22 @@ $("close").onclick=()=>$("view").close();
 $("del").onclick=()=>{if(confirm("Bu not silinsin mi?")&&save(load().filter(n=>n.id!==open))){$("view").close();draw()}};
 
 const cv=$("cv"),c=cv.getContext("2d");
-let strokes=[],down=false,penSeen=false;
+let strokes=[],down=false,penSeen=false,erasing=false,editing=0;
+function eraser(v){erasing=v;$("eraser").classList.toggle("on",v);$("eraser").setAttribute("aria-pressed",v)}
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*400/r.height]};
-cv.onpointerdown=e=>{if(e.pointerType==="pen")penSeen=true;if(!e.isPrimary||(penSeen&&e.pointerType==="touch"))return;cv.setPointerCapture(e.pointerId);strokes.push(c.getImageData(0,0,800,400));if(strokes.length>20)strokes.shift();down=e.pointerId;c.lineWidth=5;c.lineCap=c.lineJoin="round";c.strokeStyle="#242047";c.beginPath();const[x,y]=pos(e);c.moveTo(x,y);c.lineTo(x+.1,y);c.stroke()};
+cv.onpointerdown=e=>{if(e.pointerType==="pen")penSeen=true;if(!e.isPrimary||(penSeen&&e.pointerType==="touch"))return;cv.setPointerCapture(e.pointerId);strokes.push(c.getImageData(0,0,800,400));if(strokes.length>20)strokes.shift();down=e.pointerId;c.globalCompositeOperation=erasing?"destination-out":"source-over";c.lineWidth=erasing?36:5;c.lineCap=c.lineJoin="round";c.strokeStyle="#242047";c.beginPath();const[x,y]=pos(e);c.moveTo(x,y);c.lineTo(x+.1,y);c.stroke()};
 cv.onpointermove=e=>{if(down!==e.pointerId)return;c.lineTo(...pos(e));c.stroke()};
 cv.onpointerup=cv.onpointercancel=e=>{if(down===e.pointerId)down=false};
 $("undo").onclick=()=>{const p=strokes.pop();if(p)c.putImageData(p,0,0)};
 $("clear").onclick=()=>{strokes.push(c.getImageData(0,0,800,400));c.clearRect(0,0,800,400)};
 $("ds").innerHTML=Object.keys(S).map(n=>`<option>${n}</option>`).join("");
-function add(s){c.clearRect(0,0,800,400);strokes=[];$("f").value=$("a").value="";$("ds").value=S[s]?s:"Matematik";$("ed").showModal()}
+function add(s){editing=0;eraser(false);c.globalCompositeOperation="source-over";$("ok").textContent="İpe as";c.clearRect(0,0,800,400);strokes=[];$("f").value=$("a").value="";$("ds").value=S[s]?s:"Matematik";$("ed").showModal()}
+$("eraser").onclick=()=>eraser(!erasing);
+$("edit").onclick=()=>{const n=load().find(n=>n.id===open);if(!n)return;$("view").close();add(n.s);editing=n.id;$("ok").textContent="Değişikliği kaydet";
+if(![...$("ds").options].some(o=>o.value===n.s))$("ds").add(new Option(n.s,n.s));$("ds").value=n.s;$("f").value=n.f||"";$("a").value=n.a||"";
+if(n.img?.startsWith("data:image/")){$("ok").disabled=true;const i=new Image();i.onload=()=>{if(editing===n.id){c.globalCompositeOperation="source-over";c.drawImage(i,0,0,800,400)}$("ok").disabled=false};i.onerror=()=>{$("ed").close();$("ok").disabled=false;alert("Çizim açılamadı, not değiştirilmedi.")};i.src=n.img}};
 $("cancel").onclick=()=>$("ed").close();
-$("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%4===3&&v),f=$("f").value.trim();if(!drawn&&!f)return alert("Önce formülü yaz.");const id=Date.now();if(save([...load(),{id,s:$("ds").value,f,a:$("a").value.trim(),img:drawn?cv.toDataURL():""}])){fresh=id;$("ed").close();draw()}};
+$("ok").onclick=()=>{const drawn=c.getImageData(0,0,800,400).data.some((v,i)=>i%4===3&&v),f=$("f").value.trim();if(!drawn&&!f)return alert("Önce formülü yaz.");const id=editing||Date.now(),note={id,s:$("ds").value,f,a:$("a").value.trim(),img:drawn?cv.toDataURL():""},all=load();if(save(editing?all.map(n=>n.id===id?note:n):[...all,note])){fresh=id;$("ed").close();draw()}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let moving=false,lastX=0;
 function push(line,dx){if(calm||!line)return;line.querySelectorAll(".postit").forEach((p,i)=>p.v=Math.max(-4,Math.min(4,(p.v||0)-dx*(.04-(i%3)*.008))));if(!moving){moving=true;requestAnimationFrame(swing)}}
